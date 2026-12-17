@@ -3,7 +3,7 @@ extends RigidBody2D
 
 # TODO: Change back to characterbody2d to see if its the same
 
-const SPEED: float = 100.0
+const SPEED: float = 50.0
 var player: Player
 
 var shape: PackedVector2Array = [
@@ -11,7 +11,6 @@ var shape: PackedVector2Array = [
 	Vector2(5,0),
 	Vector2(0,10)
 ]
-
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	#var velocity: Vector2 = Vector2.ZERO
@@ -25,12 +24,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.linear_velocity = state.linear_velocity.move_toward(Vector2.ZERO, SPEED)
 	
 	rotation = direction.angle() + PI / 2
-	
-	#for i: int in get_slide_collision_count():
-	#	print(i)
-	#	var collision: KinematicCollision2D = get_slide_collision(i)
-	#	if collision.get_collider() is Player:
-	#		velocity = collision.get_normal() * collision.get_collider_velocity().length()
 
 func _physics_process(delta: float) -> void:
 	move_and_collide(linear_velocity * delta)

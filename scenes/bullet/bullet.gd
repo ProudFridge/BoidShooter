@@ -4,11 +4,15 @@ extends CharacterBody2D
 const SPEED: float = 300.0
 var direction: Vector2 = Vector2(0, 1)
 var bullet_size: Vector2 = Vector2(10, 8)
+var lifetime: float = 1
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
+	var timer: SceneTreeTimer = get_tree().create_timer(lifetime)
+	timer.timeout.connect(func() -> void: queue_free())
+	
 	(sprite_2d.texture as GradientTexture2D).width = bullet_size.x
 	(sprite_2d.texture as GradientTexture2D).height = bullet_size.y
 	
