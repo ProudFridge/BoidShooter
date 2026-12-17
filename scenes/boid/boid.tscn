@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://b2vaf50d4pfkd"]
 
-[ext_resource type="Script" uid="uid://dt1lcab2xm21x" path="res://scripts/boid/boid.gd" id="1_57tiu"]
+[ext_resource type="Script" uid="uid://dt1lcab2xm21x" path="res://scenes/boid/boid.gd" id="1_57tiu"]
 
-[node name="Boid" type="CharacterBody2D" unique_id=541081369]
+[node name="Boid" type="RigidBody2D" unique_id=345058396]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_57tiu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=543750126]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D" unique_id=25001980]
+polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1195665141]
 polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dk1ylspcgijdv"]
 
-[ext_resource type="Script" uid="uid://c837x24yodhhl" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://c837x24yodhhl" path="res://scenes/player/player.gd" id="1_8afob"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8cj0n"]
 
@@ -16,3 +16,5 @@ shape = SubResource("CircleShape2D_8cj0n")
 position = Vector2(0, 1.9073486e-06)
 scale = Vector2(20.022678, 20.000004)
 mesh = SubResource("SphereMesh_uwrxv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=971095187]
