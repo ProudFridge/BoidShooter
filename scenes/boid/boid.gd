@@ -14,8 +14,6 @@ var shape: PackedVector2Array = [
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	#var velocity: Vector2 = Vector2.ZERO
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction: Vector2 = (player.global_position - global_position).normalized()
 	
 	if direction:
@@ -24,6 +22,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.linear_velocity = state.linear_velocity.move_toward(Vector2.ZERO, SPEED)
 	
 	rotation = direction.angle() + PI / 2
+
 
 func _physics_process(delta: float) -> void:
 	move_and_collide(linear_velocity * delta)
