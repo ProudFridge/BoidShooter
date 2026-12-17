@@ -13,5 +13,8 @@ func _physics_process(delta: float) -> void:
 		velocity = direction * SPEED
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
-
+	
+	rotation = direction.angle() + PI / 2
+	
+	
 	move_and_slide()

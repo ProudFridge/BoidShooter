@@ -9,7 +9,7 @@ var window_size: Vector2 = Vector2(600, 500)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for i: int in 10:
+	for i: int in 100:
 		var boid: Boid = BOID.instantiate()
 		
 		boid.position.x = randf_range(0, window_size.x)
