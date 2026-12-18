@@ -27,4 +27,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func _physics_process(delta: float) -> void:
 	move_and_collide(linear_velocity * delta)
 
+func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
+	var polygon: PackedVector2Array = []
+	polygon.append(Vector2(-size.x / 2, size.y / 2))
+	polygon.append(Vector2(size.x / 2, size.y / 2))
+	polygon.append(Vector2(0, -size.y / 2))
 	
+	return polygon

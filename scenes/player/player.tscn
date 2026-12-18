@@ -19,4 +19,5 @@ scale = Vector2(20.022678, 20.000004)
 mesh = SubResource("SphereMesh_uwrxv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=971095187]
+position_smoothing_enabled = true
 script = ExtResource("2_dovo2")
