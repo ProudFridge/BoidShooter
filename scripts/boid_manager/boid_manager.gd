@@ -6,7 +6,7 @@ const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 var _boids: Array[Boid] = []
 var _player: Player
 var spawn_size: Vector2 = Vector2(4000, 4000)
-var boid_amount: int = 200
+var boid_amount: int = 100
 
 # Variables used for the boids algorithm
 var _separation_range: float = 8
@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 		added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
+		added_velocity += border_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -56,10 +57,11 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 	
 	for j: int in _boids.size():
 		var other_boid: Boid = _boids[j]
-		var distance: float = (other_boid.global_position - boid.global_position).length()
-		
-		if distance < separation_range:
-			velocity += boid.global_position - other_boid.global_position
+		if boid != other_boid:
+			var distance: float = (other_boid.global_position - boid.global_position).length()
+			
+			if distance < separation_range:
+				velocity += boid.global_position - other_boid.global_position
 	
 	return velocity * separation_factor
 
@@ -70,11 +72,12 @@ func alignment_rule(boid: Boid, alignment_range: float, alignment_factor: float)
 	
 	for j: int in _boids.size():
 		var other_boid: Boid = _boids[j]
-		var distance: float = (other_boid.global_position - boid.global_position).length()
-		
-		if distance < alignment_range:
-			avg_vel += other_boid.linear_velocity
-			neighboring_alignment_boids += 1
+		if boid != other_boid:
+			var distance: float = (other_boid.global_position - boid.global_position).length()
+			
+			if distance < alignment_range:
+				avg_vel += other_boid.linear_velocity
+				neighboring_alignment_boids += 1
 	
 	if neighboring_alignment_boids > 0:
 		avg_vel /= neighboring_alignment_boids
@@ -88,14 +91,31 @@ func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) ->
 	
 	for j: int in _boids.size():
 		var other_boid: Boid = _boids[j]
-		var distance: float = (other_boid.global_position - boid.global_position).length()
-		
-		if distance < cohesion_range:
-			avg_pos += other_boid.global_position
-			neighboring_cohesion_boids += 1
+		if boid != other_boid:
+			var distance: float = (other_boid.global_position - boid.global_position).length()
+			
+			if distance < cohesion_range:
+				avg_pos += other_boid.global_position
+				neighboring_cohesion_boids += 1
 	
 	if neighboring_cohesion_boids > 0:
 		avg_pos /= neighboring_cohesion_boids
 	
 	return (avg_pos - boid.global_position) * cohesion_factor
+
+
+var turn_factor: float = 0.1
+func border_rule(boid: Boid) -> Vector2:
+	var velocity: Vector2 = Vector2.ZERO
+	
+	if boid.global_position.x < 0:
+		velocity.x += turn_factor
+	if boid.global_position.x > spawn_size.x:
+		velocity.x -= turn_factor
+	if boid.global_position.y > spawn_size.y:
+		velocity.y -= turn_factor
+	if boid.global_position.y < 0:
+		velocity.y += turn_factor
+		
+	return velocity
 	
