@@ -11,15 +11,7 @@ var boid_manager: BoidManager = BoidManager.new(player)
 func _ready() -> void:
 	boid_manager._player = player
 	add_child(boid_manager)
-	#for i: int in 100:
-	#	var boid: Boid = BOID.instantiate()
-	#	
-	#	boid.position.x = randf_range(0, window_size.x)
-	#	boid.position.y = randf_range(0, window_size.y)
-	#	boid.player = player
-	#	
-	#	add_child(boid)
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

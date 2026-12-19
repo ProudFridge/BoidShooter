@@ -5,10 +5,12 @@
 [node name="Boid" type="RigidBody2D" unique_id=345058396]
 collision_layer = 2
 collision_mask = 3
+custom_integrator = true
 script = ExtResource("1_57tiu")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1195665141]
 polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=299957395]
+color = Color(0.4117647, 0.4117647, 0.4117647, 1)
 polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)

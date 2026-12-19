@@ -8,3 +8,14 @@ script = ExtResource("1_7h61r")
 player = NodePath("Player")
 
 [node name="Player" parent="." unique_id=2033233281 instance=ExtResource("2_0sr1o")]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=740177743]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=755543060]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08468992, 0.08468992, 0.08468992, 1)
