@@ -18,10 +18,11 @@ var shape: PackedVector2Array = [
 @onready var polygon_2d: Polygon2D = $Polygon2D
 
 func _ready() -> void:
-	target_velocity = Vector2.from_angle(randf_range(-PI, PI)) * 100
+	#target_velocity = Vector2.from_angle(randf_range(-PI, PI)) * 100
 	
 	#shape = _create_triangle_shape(Vector2(10, 10))
-	shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
+	#shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
+	shape = _create_triangle_shape(Vector2(10, 20))
 	collision_polygon_2d.polygon = shape
 	polygon_2d.polygon = shape
 
@@ -36,12 +37,13 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	
 	rotation = linear_velocity.angle() + PI / 2
 	
-	state.linear_velocity = state.linear_velocity.move_toward(target_velocity, 1)
+	#state.linear_velocity = state.linear_velocity.move_toward(target_velocity, 1)
+	state.linear_velocity = target_velocity
 	#state.linear_velocity = state.linear_velocity.limit_length(max_speed)
 
 
 func _physics_process(delta: float) -> void:
-	move_and_collide(linear_velocity * delta)
+	move_and_collide(linear_velocity.limit_length(max_speed) * delta)
 
 func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	var polygon: PackedVector2Array = []
