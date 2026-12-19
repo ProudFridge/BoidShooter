@@ -27,14 +27,6 @@ func _ready() -> void:
 	polygon_2d.polygon = shape
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	#var velocity: Vector2 = Vector2.ZERO
-	#var direction: Vector2 = (player.global_position - global_position).normalized()
-	
-	#if direction:
-	#	state.linear_velocity = direction * SPEED
-	#else:
-	#	state.linear_velocity = state.linear_velocity.move_toward(Vector2.ZERO, SPEED)
-	
 	rotation = linear_velocity.angle() + PI / 2
 	
 	#state.linear_velocity = state.linear_velocity.move_toward(target_velocity, 1)
@@ -43,7 +35,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	move_and_collide(linear_velocity.limit_length(max_speed) * delta)
+	move_and_collide(target_velocity.limit_length(max_speed) * delta)
 
 func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	var polygon: PackedVector2Array = []
