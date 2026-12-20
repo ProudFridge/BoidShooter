@@ -6,7 +6,7 @@ extends CharacterBody2D
 const SPEED: float = 50.0
 var player: Player
 var target_velocity: Vector2 = Vector2.ZERO
-var max_speed: float = 100
+var max_speed: float = 200
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),
@@ -27,10 +27,14 @@ func _ready() -> void:
 	polygon_2d.polygon = shape
 
 func _physics_process(delta: float) -> void:
+	# Smoothly rotate the boid
+	# TODO: replace with a specific acceleration value
+	velocity = velocity.move_toward(target_velocity, 1)
+	
 	collision_polygon_2d.rotation = velocity.angle() + PI / 2
 	polygon_2d.rotation = velocity.angle() + PI / 2
 	
-	velocity = target_velocity.limit_length(max_speed)
+	velocity = velocity.limit_length(max_speed)
 	move_and_slide()
 
 

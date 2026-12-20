@@ -20,6 +20,9 @@ func _ready() -> void:
 	boid_manager._player = player
 	add_child(boid_manager)
 
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, Vector2(boid_manager.spawn_size)), Color.WHEAT, false)
+
 func _on_separation_slider_drag_ended(value_changed: bool) -> void:
 	boid_manager._separation_factor = value_changed
 

@@ -6,7 +6,7 @@ const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 var _boids: Array[Boid] = []
 var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
-var spawn_size: Vector2 = Vector2(40, 40)
+var spawn_size: Vector2 = Vector2(1000, 1000)
 #var boid_amount: int = 100
 var boid_amount: int = 100
 
@@ -17,7 +17,7 @@ var _separation_factor: float = 0.01
 var _alignment_range: float = 100
 var _alignment_factor: float = 00.125
 
-var _cohesion_range: float = 40
+var _cohesion_range: float = 80
 var _cohesion_factor: float = 0.01
 
 func _init(p_player: Player) -> void:
@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
 		#added_velocity += border_rule(_boids[i])
-		#added_velocity += player_avoidance_rule(_boids[i])
+		added_velocity += player_avoidance_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -108,20 +108,24 @@ func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) ->
 	return (avg_pos - boid.global_position) * cohesion_factor
 
 
-var turn_factor: float = 1
+var turn_factor: float = 1000
 func border_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO
 	
 	if boid.global_position.x < 0:
-		velocity.x += turn_factor
+		#velocity.x += turn_factor
+		velocity.x += (0 - boid.global_position.x)
 	if boid.global_position.x > spawn_size.x:
-		velocity.x -= turn_factor
+		#velocity.x -= turn_factor
+		velocity.x += (spawn_size.x - boid.global_position.x)
 	if boid.global_position.y > spawn_size.y:
-		velocity.y -= turn_factor
+		#velocity.y -= turn_factor
+		velocity.y += (spawn_size.y - boid.global_position.y)
 	if boid.global_position.y < 0:
-		velocity.y += turn_factor
+		#velocity.y += turn_factor
+		velocity.y += (0 - boid.global_position.y)
 		
-	return velocity
+	return velocity * turn_factor
 
 var player_avoidance: float = 2 
 var player_avoidance_range: float = 200
