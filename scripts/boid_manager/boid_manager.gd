@@ -51,6 +51,7 @@ func _process(delta: float) -> void:
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
 		#added_velocity += border_rule(_boids[i])
 		added_velocity += player_avoidance_rule(_boids[i])
+		added_velocity += player_attraction_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -137,4 +138,14 @@ func player_avoidance_rule(boid: Boid) -> Vector2:
 		velocity += (boid.global_position - _player.global_position) * player_avoidance
 	
 	return velocity
-	 
+	
+var player_attraction: float = 2
+var player_attraction_range: float = 200
+func player_attraction_rule(boid: Boid) -> Vector2:
+	var velocity: Vector2 = Vector2.ZERO
+	
+	if (boid.global_position - _player.global_position).length() > player_avoidance_range:
+		#velocity += (boid.global_position - _player.global_position) * player_avoidance
+		velocity += (_player.global_position - boid.global_position) * player_attraction
+	
+	return velocity
