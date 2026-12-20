@@ -3,16 +3,28 @@ extends Node2D
 @export var player: Player
 var boid_manager: BoidManager = BoidManager.new(player)
 
+@onready var separation_slider: HSlider = $Sliders/VBoxContainer/SeparationBox/SeparationSlider
+@onready var alignment_slider: HSlider = $Sliders/VBoxContainer/AlignmentBox/AlignmentSlider
+@onready var cohesion_slider: HSlider = $Sliders/VBoxContainer/CohesionBox/CohesionSlider
+
 # TEMPORARY
 # TODO: Replace with a system that gradually spawns boids
 #var window_size: Vector2 = Vector2(1920, 1080)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+#	separation_slider.drag_ended.connect(_on_separation_slider_drag_ended)
+#	alignment_slider.drag_ended.connect(_on_alignment_slider_drag_ended)
+#	cohesion_slider.drag_ended.connect(_on_cohesion_slider_drag_ended)
+	
 	boid_manager._player = player
 	add_child(boid_manager)
 
+func _on_separation_slider_drag_ended(value_changed: bool) -> void:
+	boid_manager._separation_factor = value_changed
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_alignment_slider_drag_ended(value_changed: bool) -> void:
+	boid_manager._alignment_factor = value_changed
+
+func _on_cohesion_slider_drag_ended(value_changed: bool) -> void:
+	boid_manager._cohesion_factor = value_changed

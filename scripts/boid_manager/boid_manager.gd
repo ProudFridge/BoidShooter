@@ -5,14 +5,16 @@ const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 
 var _boids: Array[Boid] = []
 var _player: Player
-var spawn_size: Vector2 = Vector2(4000, 4000)
+#var spawn_size: Vector2 = Vector2(4000, 4000)
+var spawn_size: Vector2 = Vector2(40, 40)
+#var boid_amount: int = 100
 var boid_amount: int = 100
 
 # Variables used for the boids algorithm
 var _separation_range: float = 8
-var _separation_factor: float = 0.05
+var _separation_factor: float = 1
 
-var _alignment_range: float = 40
+var _alignment_range: float = 100
 var _alignment_factor: float = 0.05
 
 var _cohesion_range: float = 40
@@ -40,13 +42,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var added_velocity: Vector2 = Vector2.ZERO
 	
 	for i: int in _boids.size():
+		var added_velocity: Vector2 = Vector2.ZERO
+		
 		added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
-		added_velocity += border_rule(_boids[i])
+		#added_velocity += border_rule(_boids[i])
+		#added_velocity += player_avoidance_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -76,13 +80,13 @@ func alignment_rule(boid: Boid, alignment_range: float, alignment_factor: float)
 			var distance: float = (other_boid.global_position - boid.global_position).length()
 			
 			if distance < alignment_range:
-				avg_vel += other_boid.linear_velocity
+				avg_vel += other_boid.velocity
 				neighboring_alignment_boids += 1
 	
 	if neighboring_alignment_boids > 0:
 		avg_vel /= neighboring_alignment_boids
 	
-	return (avg_vel - boid.linear_velocity) * alignment_factor
+	return (avg_vel - boid.velocity) * alignment_factor
 			
 
 func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) -> Vector2:
@@ -104,7 +108,7 @@ func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) ->
 	return (avg_pos - boid.global_position) * cohesion_factor
 
 
-var turn_factor: float = 0.1
+var turn_factor: float = 1
 func border_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO
 	
@@ -118,4 +122,15 @@ func border_rule(boid: Boid) -> Vector2:
 		velocity.y += turn_factor
 		
 	return velocity
+
+var player_avoidance: float = 2 
+var player_avoidance_range: float = 200
+func player_avoidance_rule(boid: Boid) -> Vector2:
+	var velocity: Vector2 = Vector2.ZERO
 	
+	if (boid.global_position - _player.global_position).length() < player_avoidance_range:
+		#velocity += (boid.global_position - _player.global_position) * player_avoidance
+		velocity += (boid.global_position - _player.global_position) * player_avoidance
+	
+	return velocity
+	 

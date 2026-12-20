@@ -1,5 +1,5 @@
 class_name Boid
-extends RigidBody2D
+extends CharacterBody2D
 
 # TODO: Change back to characterbody2d to see if its the same
 
@@ -26,20 +26,12 @@ func _ready() -> void:
 	collision_polygon_2d.polygon = shape
 	polygon_2d.polygon = shape
 
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	#rotation = linear_velocity.angle() + PI / 2
-	
-	#state.linear_velocity = state.linear_velocity.move_toward(target_velocity, 1)
-	state.linear_velocity = target_velocity
-	#state.linear_velocity = state.linear_velocity.limit_length(max_speed)
-
-
 func _physics_process(delta: float) -> void:
-	collision_polygon_2d.rotation = linear_velocity.angle() + PI / 2
-	polygon_2d.rotation = linear_velocity.angle() + PI / 2
+	collision_polygon_2d.rotation = velocity.angle() + PI / 2
+	polygon_2d.rotation = velocity.angle() + PI / 2
+	velocity = target_velocity
 	
-	
-	var limited_length: Vector2 = linear_velocity.limit_length(max_speed)
+	var limited_length: Vector2 = velocity.limit_length(max_speed)
 	move_and_collide(limited_length * delta)
 
 
