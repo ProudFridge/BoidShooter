@@ -13,9 +13,9 @@ var boid_manager: BoidManager = BoidManager.new(player)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-#	separation_slider.drag_ended.connect(_on_separation_slider_drag_ended)
-#	alignment_slider.drag_ended.connect(_on_alignment_slider_drag_ended)
-#	cohesion_slider.drag_ended.connect(_on_cohesion_slider_drag_ended)
+	#separation_slider.drag_ended.connect(_on_separation_slider_drag_ended)
+	#alignment_slider.drag_ended.connect(_on_alignment_slider_drag_ended)
+	#cohesion_slider.drag_ended.connect(_on_cohesion_slider_drag_ended)
 	
 	boid_manager._player = player
 	add_child(boid_manager)

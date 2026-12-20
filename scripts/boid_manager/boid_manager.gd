@@ -11,14 +11,14 @@ var spawn_size: Vector2 = Vector2(40, 40)
 var boid_amount: int = 100
 
 # Variables used for the boids algorithm
-var _separation_range: float = 8
-var _separation_factor: float = 1
+var _separation_range: float = 100
+var _separation_factor: float = 0.01
 
 var _alignment_range: float = 100
-var _alignment_factor: float = 0.05
+var _alignment_factor: float = 00.125
 
 var _cohesion_range: float = 40
-var _cohesion_factor: float = 0.0005
+var _cohesion_factor: float = 0.01
 
 func _init(p_player: Player) -> void:
 	self._player = p_player
