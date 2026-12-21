@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://csd248oypco80"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmlin"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvxji"]
+bg_color = Color(0.27450982, 0.9411765, 0.19215687, 1)
+
+[resource]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_gmlin")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_lvxji")

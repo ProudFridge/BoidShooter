@@ -3,8 +3,27 @@ extends CharacterBody2D
 
 const SPEED: float = 100.0
 const JUMP_VELOCITY: float = -400.0
-
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
+@onready var health_bar: ProgressBar = $HealthBar
+
+var health: float = 500:
+	set(new_value):
+		health_bar.visible = true
+		if health - new_value > 0:
+			health -= new_value
+		else:
+			died.emit()
+
+
+signal died
+
+func _ready() -> void:
+	# Setup health bar
+	# TODO: make the health bar into a universal node that can be used on both boids and the player
+	health_bar.min_value = 0
+	health_bar.max_value = 0
+	health_bar.value = health
+	health_bar.hide()
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
