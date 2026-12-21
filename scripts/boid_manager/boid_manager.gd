@@ -49,9 +49,9 @@ func _process(delta: float) -> void:
 		added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
-		#added_velocity += border_rule(_boids[i])
-		added_velocity += player_avoidance_rule(_boids[i])
-		added_velocity += player_attraction_rule(_boids[i])
+		added_velocity += border_rule(_boids[i])
+		#added_velocity += player_avoidance_rule(_boids[i])
+		#added_velocity += player_attraction_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -114,17 +114,17 @@ func border_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO
 	
 	if boid.global_position.x < 0:
-		#velocity.x += turn_factor
-		velocity.x += (0 - boid.global_position.x)
+		velocity.x += turn_factor
+		#velocity.x += (0 - boid.global_position.x)
 	if boid.global_position.x > spawn_size.x:
-		#velocity.x -= turn_factor
-		velocity.x += (spawn_size.x - boid.global_position.x)
+		velocity.x -= turn_factor
+		#velocity.x += (spawn_size.x - boid.global_position.x)
 	if boid.global_position.y > spawn_size.y:
-		#velocity.y -= turn_factor
-		velocity.y += (spawn_size.y - boid.global_position.y)
+		velocity.y -= turn_factor
+		#velocity.y += (spawn_size.y - boid.global_position.y)
 	if boid.global_position.y < 0:
-		#velocity.y += turn_factor
-		velocity.y += (0 - boid.global_position.y)
+		velocity.y += turn_factor
+		#velocity.y += (0 - boid.global_position.y)
 		
 	return velocity * turn_factor
 
@@ -139,13 +139,13 @@ func player_avoidance_rule(boid: Boid) -> Vector2:
 	
 	return velocity
 	
-var player_attraction: float = 2
+var player_attraction: float = 2000000000
 var player_attraction_range: float = 200
 func player_attraction_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO
 	
 	if (boid.global_position - _player.global_position).length() > player_avoidance_range:
 		#velocity += (boid.global_position - _player.global_position) * player_avoidance
-		velocity += (_player.global_position - boid.global_position) * player_attraction
+		velocity += (_player.global_position - boid.global_position) 
 	
-	return velocity
+	return velocity * player_attraction

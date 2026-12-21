@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Dev="*uid://b6kc8jppdd3o2"
+SwitcherSingleton="*uid://6xhbr7vppc61"
 
 [debug]
 

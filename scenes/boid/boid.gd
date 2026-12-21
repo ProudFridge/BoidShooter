@@ -18,7 +18,7 @@ var shape: PackedVector2Array = [
 @onready var polygon_2d: Polygon2D = $Polygon2D
 
 func _ready() -> void:
-	#target_velocity = Vector2.from_angle(randf_range(-PI, PI)) * 100
+	#target_velocity = Vector2.from_angle(randf_rangce(-PI, PI)) * 100
 	
 	#shape = _create_triangle_shape(Vector2(10, 10))
 	#shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
