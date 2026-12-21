@@ -5,6 +5,7 @@ const SPEED: float = 300.0
 var direction: Vector2 = Vector2(0, 1)
 var bullet_size: Vector2 = Vector2(10, 8)
 var lifetime: float = 1
+var damage: float = 20
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
@@ -27,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	if collision:
 		var collider: Object = collision.get_collider()
 		if collider is Boid:
-			(collider as Boid).health -= 50
+			(collider as Boid).health -= damage
 			#collision.get_collider().queue_free()
 			
 			queue_free()

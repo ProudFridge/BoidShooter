@@ -9,8 +9,10 @@ var target_velocity: Vector2 = Vector2.ZERO
 var max_speed: float = 50
 var health: float = 100:
 	set(new_value):
+		health_bar.visible = true
 		if new_value > 0:
 			health = new_value
+			health_bar.value = health
 		else:
 			die()
 
@@ -22,6 +24,7 @@ var shape: PackedVector2Array = [
 
 @onready var collision_polygon_2d: CollisionPolygon2D = $CollisionPolygon2D
 @onready var polygon_2d: Polygon2D = $Polygon2D
+@onready var health_bar: ProgressBar = $HealthBar
 
 func _ready() -> void:
 	#target_velocity = Vector2.from_angle(randf_rangce(-PI, PI)) * 100
@@ -31,6 +34,12 @@ func _ready() -> void:
 	shape = _create_triangle_shape(Vector2(10, 20))
 	collision_polygon_2d.polygon = shape
 	polygon_2d.polygon = shape
+	
+	# Setup health bar
+	health_bar.min_value = 0
+	health_bar.max_value = health
+	health_bar.value = health
+	health_bar.hide()
 
 func _physics_process(delta: float) -> void:
 	# Smoothly rotate the boid

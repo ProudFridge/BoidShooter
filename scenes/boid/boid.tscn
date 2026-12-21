@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2vaf50d4pfkd"]
 
 [ext_resource type="Script" uid="uid://dt1lcab2xm21x" path="res://scenes/boid/boid.gd" id="1_57tiu"]
+[ext_resource type="Theme" uid="uid://dfm3ewa6uvg11" path="res://themes/boid_health_bar.tres" id="2_ojd0c"]
 
 [node name="Boid" type="CharacterBody2D" unique_id=1942246306]
 collision_layer = 2
@@ -13,3 +14,18 @@ polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=299957395]
 color = Color(0.4117647, 0.4117647, 0.4117647, 1)
 polygon = PackedVector2Array(-5, 0, 5, 0, 0, -10)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=2068285123]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -15.0
+offset_right = 10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ojd0c")
+show_percentage = false

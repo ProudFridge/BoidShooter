@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://dfm3ewa6uvg11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ojd0c"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_703v6"]
+bg_color = Color(0.98039216, 0, 0.07450981, 1)
+
+[resource]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_ojd0c")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_703v6")
