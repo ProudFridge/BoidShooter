@@ -23,51 +23,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08468992, 0.08468992, 0.08468992, 1)
 
-[node name="Sliders" type="CanvasLayer" parent="." unique_id=1216318675]
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Sliders" unique_id=264083163]
-offset_right = 426.0
-offset_bottom = 59.0
-
-[node name="SeparationBox" type="HBoxContainer" parent="Sliders/VBoxContainer" unique_id=1359868541]
-layout_mode = 2
-
-[node name="SeparationLabel" type="Label" parent="Sliders/VBoxContainer/SeparationBox" unique_id=297141073]
-layout_mode = 2
-text = "Separation Range"
-
-[node name="SeparationSlider" type="HSlider" parent="Sliders/VBoxContainer/SeparationBox" unique_id=2121912595]
-layout_mode = 2
-size_flags_horizontal = 19
-max_value = 1.0
-step = 0.0
-
-[node name="AlignmentBox" type="HBoxContainer" parent="Sliders/VBoxContainer" unique_id=492158687]
-layout_mode = 2
-
-[node name="AlignmentLabel" type="Label" parent="Sliders/VBoxContainer/AlignmentBox" unique_id=677138474]
-layout_mode = 2
-text = "Alignment Range"
-
-[node name="AlignmentSlider" type="HSlider" parent="Sliders/VBoxContainer/AlignmentBox" unique_id=261486231]
-layout_mode = 2
-size_flags_horizontal = 19
-max_value = 1.0
-step = 0.0
-
-[node name="CohesionBox" type="HBoxContainer" parent="Sliders/VBoxContainer" unique_id=1963319969]
-layout_mode = 2
-
-[node name="CohesionLabel" type="Label" parent="Sliders/VBoxContainer/CohesionBox" unique_id=1414368848]
-layout_mode = 2
-text = "Cohesion Range"
-
-[node name="CohesionSlider" type="HSlider" parent="Sliders/VBoxContainer/CohesionBox" unique_id=126158763]
-layout_mode = 2
-size_flags_horizontal = 19
-max_value = 1.0
-step = 0.0
-
 [node name="GameLost" type="CanvasLayer" parent="." unique_id=817971506]
 
 [node name="ColorRect" type="ColorRect" parent="GameLost" unique_id=1191967728]
@@ -120,4 +75,9 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-text = "Kill the Boids!"
+bbcode_enabled = true
+text = "[wave][color=red]Kill the Boids![/color]"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

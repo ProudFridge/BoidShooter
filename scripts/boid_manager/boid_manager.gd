@@ -13,9 +13,9 @@ var state_timer2: Timer = Timer.new()
 var _boids: Array[Boid] = []
 var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
-var spawn_size: Vector2 = Vector2(1000, 1000)
+var spawn_size: Vector2 = Vector2(4000, 4000)
 #var boid_amount: int = 100
-var boid_amount: int = 100
+var boid_amount: int = 200
 
 # Variables used for the boids algorithm
 var _separation_range: float = 100

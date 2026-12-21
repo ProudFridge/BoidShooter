@@ -24,6 +24,7 @@ func _ready() -> void:
 	#cohesion_slider.drag_ended.connect(_on_cohesion_slider_drag_ended)
 	
 	boid_manager._player = player
+	player.position = boid_manager.spawn_size / 2
 	player.died.connect(_on_player_died)
 	add_child(boid_manager)
 
