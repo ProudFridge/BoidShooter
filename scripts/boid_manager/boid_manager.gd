@@ -72,9 +72,10 @@ func _process(delta: float) -> void:
 	for i: int in _boids.size():
 		var added_velocity: Vector2 = Vector2.ZERO
 		
-		added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
-		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
-		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
+		if global_state == 0:
+			added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
+			added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
+			added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
 		if global_state == 1:
 			#added_velocity += border_rule(_boids[i])
 		#added_velocity += player_avoidance_rule(_boids[i])
@@ -180,7 +181,3 @@ func player_attraction_rule(boid: Boid) -> Vector2:
 
 func _increment_global_state() -> void:
 	global_state = (global_state + 1) % 2
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("change_state"):
-		_increment_global_state()

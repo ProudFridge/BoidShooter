@@ -8,6 +8,7 @@ const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 
 @onready var mesh_instance_2d: MeshInstance2D = $MeshInstance2D
 @onready var mesh: SphereMesh = mesh_instance_2d.mesh as SphereMesh
+@onready var camera_2d: Camera2D = $Camera2D
 
 var health: float = 1000:
 	# Lose the game when health goes under 0 and update the health bar

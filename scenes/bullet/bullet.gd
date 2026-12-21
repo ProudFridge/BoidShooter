@@ -1,10 +1,10 @@
 class_name Bullet
 extends CharacterBody2D
 
-const SPEED: float = 300.0
+const SPEED: float = 500.0
 var direction: Vector2 = Vector2(0, 1)
 var bullet_size: Vector2 = Vector2(10, 8)
-var lifetime: float = 1
+var lifetime: float = 3
 var damage: float = 20
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
