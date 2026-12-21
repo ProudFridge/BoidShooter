@@ -8,4 +8,5 @@ border_width_right = 2
 border_width_bottom = 2
 
 [resource]
+Button/font_sizes/font_size = 28
 Button/styles/normal = SubResource("StyleBoxFlat_nccvq")

@@ -6,7 +6,7 @@ extends CharacterBody2D
 const SPEED: float = 50.0
 var player: Player
 var target_velocity: Vector2 = Vector2.ZERO
-var max_speed: float = 200
+var max_speed: float = 50
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),

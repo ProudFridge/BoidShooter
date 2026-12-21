@@ -3,6 +3,9 @@ extends Node
 
 const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 
+# TODO: move this into an enum or even its own class
+var global_state: int = 0
+
 var _boids: Array[Boid] = []
 var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
@@ -49,9 +52,10 @@ func _process(delta: float) -> void:
 		added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 		added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 		added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
-		added_velocity += border_rule(_boids[i])
+		if global_state == 1:
+			#added_velocity += border_rule(_boids[i])
 		#added_velocity += player_avoidance_rule(_boids[i])
-		#added_velocity += player_attraction_rule(_boids[i])
+			added_velocity += player_attraction_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
 
@@ -149,3 +153,8 @@ func player_attraction_rule(boid: Boid) -> Vector2:
 		velocity += (_player.global_position - boid.global_position) 
 	
 	return velocity * player_attraction
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("change_state"):
+		global_state = (global_state + 1) % 2
