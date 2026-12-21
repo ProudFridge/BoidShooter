@@ -7,6 +7,13 @@ const SPEED: float = 50.0
 var player: Player
 var target_velocity: Vector2 = Vector2.ZERO
 var max_speed: float = 50
+
+var damage: float = 20
+var damage_cooldown: float = 5
+var damage_cooldown_timer: Timer = Timer.new()
+var original_color: Color = Color.DIM_GRAY
+var cooldown_color: Color = Color.DARK_GRAY
+
 var health: float = 100:
 	set(new_value):
 		health_bar.visible = true
@@ -15,6 +22,7 @@ var health: float = 100:
 			health_bar.value = health
 		else:
 			die()
+		
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),
@@ -34,12 +42,20 @@ func _ready() -> void:
 	shape = _create_triangle_shape(Vector2(10, 20))
 	collision_polygon_2d.polygon = shape
 	polygon_2d.polygon = shape
+	polygon_2d.color = original_color
 	
 	# Setup health bar
 	health_bar.min_value = 0
 	health_bar.max_value = health
 	health_bar.value = health
 	health_bar.hide()
+	
+	# Setup cooldown timer
+	damage_cooldown_timer.wait_time = damage_cooldown
+	damage_cooldown_timer.timeout.connect(func() -> void:
+		polygon_2d.color = original_color
+		)
+	add_child(damage_cooldown_timer)
 
 func _physics_process(delta: float) -> void:
 	# Smoothly rotate the boid
@@ -50,8 +66,16 @@ func _physics_process(delta: float) -> void:
 	polygon_2d.rotation = velocity.angle() + PI / 2
 	
 	velocity = velocity.limit_length(max_speed)
-	move_and_slide()
-
+	
+	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
+	
+	if collision:
+		var collider: Object = collision.get_collider()
+		if collider is Player and damage_cooldown_timer.is_stopped():
+			(collider as Player).health -= damage
+			damage_cooldown_timer.start()
+			polygon_2d.color = cooldown_color
+	
 
 func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	var polygon: PackedVector2Array = []

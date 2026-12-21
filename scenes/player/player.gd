@@ -7,21 +7,23 @@ const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 @onready var health_bar: ProgressBar = $HealthBar
 
 var health: float = 500:
+	# Lose the game when health goes under 0 and update the health bar
 	set(new_value):
 		health_bar.visible = true
-		if health - new_value > 0:
-			health -= new_value
+		if new_value > 0:
+			health = new_value
 		else:
+			health = 0
 			died.emit()
-
-
+		health_bar.value = health
+	
 signal died
 
 func _ready() -> void:
 	# Setup health bar
 	# TODO: make the health bar into a universal node that can be used on both boids and the player
 	health_bar.min_value = 0
-	health_bar.max_value = 0
+	health_bar.max_value = health
 	health_bar.value = health
 	health_bar.hide()
 
