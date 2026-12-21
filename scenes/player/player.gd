@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-const SPEED: float = 300.0
+const SPEED: float = 100.0
 const JUMP_VELOCITY: float = -400.0
 
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")

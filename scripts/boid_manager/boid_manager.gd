@@ -5,6 +5,10 @@ const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 
 # TODO: move this into an enum or even its own class
 var global_state: int = 0
+var state_time1: float = 8
+var state_time2: float = 4
+var state_timer1: Timer = Timer.new()
+var state_timer2: Timer = Timer.new()
 
 var _boids: Array[Boid] = []
 var _player: Player
@@ -42,7 +46,25 @@ func _ready() -> void:
 				)
 		
 		add_child(boid)
-
+	
+	add_child(state_timer1)
+	add_child(state_timer2)
+	
+	state_timer1.wait_time = state_time1
+	state_timer2.wait_time = state_time2
+	
+	
+	state_timer1.timeout.connect(func() -> void:
+		_increment_global_state()
+		state_timer2.start()
+		)
+	
+	state_timer2.timeout.connect(func() -> void:
+		_increment_global_state()
+		state_timer1.start()
+		)
+	
+	state_timer1.start()
 
 func _process(delta: float) -> void:
 	
@@ -155,6 +177,9 @@ func player_attraction_rule(boid: Boid) -> Vector2:
 	return velocity * player_attraction
 
 
+func _increment_global_state() -> void:
+	global_state = (global_state + 1) % 2
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("change_state"):
-		global_state = (global_state + 1) % 2
+		_increment_global_state()
