@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://7lg5gtd7mr77" path="res://scenes/game/game.gd" id="1_7h61r"]
 [ext_resource type="PackedScene" uid="uid://dk1ylspcgijdv" path="res://scenes/player/player.tscn" id="2_0sr1o"]
+[ext_resource type="Script" uid="uid://dabscfxw2nqiq" path="res://scenes/game/ui/restart_button.gd" id="3_0sr1o"]
+[ext_resource type="Script" uid="uid://8wp47u26gofe" path="res://scenes/game/ui/game_lost_container.gd" id="3_kelw5"]
+[ext_resource type="Theme" uid="uid://by6qa5uoe8j3w" path="res://themes/game_lost_theme.tres" id="3_lfrn8"]
 
 [node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
 script = ExtResource("1_7h61r")
@@ -64,3 +67,45 @@ layout_mode = 2
 size_flags_horizontal = 19
 max_value = 1.0
 step = 0.0
+
+[node name="GameLost" type="CanvasLayer" parent="." unique_id=817971506]
+
+[node name="ColorRect" type="ColorRect" parent="GameLost" unique_id=1191967728]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameLostContainer" type="PanelContainer" parent="GameLost" unique_id=2040624437]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -51.0
+offset_right = 66.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_lfrn8")
+script = ExtResource("3_kelw5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameLost/GameLostContainer" unique_id=1806195931]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameLost/GameLostContainer/VBoxContainer" unique_id=843056658]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Game Lost"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameLost/GameLostContainer/VBoxContainer" unique_id=819241768]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Restart?"
+script = ExtResource("3_0sr1o")

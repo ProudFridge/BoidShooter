@@ -39,7 +39,6 @@ func _ready() -> void:
 		boid.position.x = randf_range(0, spawn_size.x)
 		boid.position.y = randf_range(0, spawn_size.y)
 		
-		boid.player = _player
 		boid.tree_exited.connect(
 			func() -> void:
 				_boids.erase(boid)

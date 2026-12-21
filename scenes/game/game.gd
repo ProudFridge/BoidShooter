@@ -7,6 +7,9 @@ var boid_manager: BoidManager = BoidManager.new(player)
 @onready var alignment_slider: HSlider = $Sliders/VBoxContainer/AlignmentBox/AlignmentSlider
 @onready var cohesion_slider: HSlider = $Sliders/VBoxContainer/CohesionBox/CohesionSlider
 
+# UI
+@onready var panel_container: PanelContainer = $GameLost/GameLostContainer
+
 # TEMPORARY
 # TODO: Replace with a system that gradually spawns boids
 #var window_size: Vector2 = Vector2(1920, 1080)
@@ -18,6 +21,7 @@ func _ready() -> void:
 	#cohesion_slider.drag_ended.connect(_on_cohesion_slider_drag_ended)
 	
 	boid_manager._player = player
+	player.died.connect(_on_player_died)
 	add_child(boid_manager)
 
 func _draw() -> void:
@@ -31,3 +35,7 @@ func _on_alignment_slider_drag_ended(value_changed: bool) -> void:
 
 func _on_cohesion_slider_drag_ended(value_changed: bool) -> void:
 	boid_manager._cohesion_factor = value_changed
+
+func _on_player_died() -> void:
+	panel_container.reveal()
+	

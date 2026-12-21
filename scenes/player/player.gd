@@ -6,7 +6,7 @@ const JUMP_VELOCITY: float = -400.0
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 @onready var health_bar: ProgressBar = $HealthBar
 
-var health: float = 500:
+var health: float = 100:
 	# Lose the game when health goes under 0 and update the health bar
 	set(new_value):
 		health_bar.visible = true
