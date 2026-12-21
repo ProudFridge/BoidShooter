@@ -8,6 +8,9 @@ var boid_manager: BoidManager = BoidManager.new(player)
 @onready var cohesion_slider: HSlider = $Sliders/VBoxContainer/CohesionBox/CohesionSlider
 
 # UI
+# TODO: Make the kill the boids text appear in the centr than tween in to the top
+# TODO: Then make add a counter below it for the next upgrade
+# Maybe shards collected from boids can grant extra ugrades to players before the next boid upgrade
 @onready var panel_container: PanelContainer = $GameLost/GameLostContainer
 
 # TEMPORARY

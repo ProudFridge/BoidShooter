@@ -109,3 +109,15 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Restart?"
 script = ExtResource("3_0sr1o")
+
+[node name="Header" type="CanvasLayer" parent="." unique_id=1225128882]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Header" unique_id=1348060432]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+text = "Kill the Boids!"
