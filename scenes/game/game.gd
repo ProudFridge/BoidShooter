@@ -37,5 +37,6 @@ func _on_cohesion_slider_drag_ended(value_changed: bool) -> void:
 	boid_manager._cohesion_factor = value_changed
 
 func _on_player_died() -> void:
+	# TODO: make the game zoom out into the main menu instead of showing a game over screen
 	panel_container.reveal()
 	

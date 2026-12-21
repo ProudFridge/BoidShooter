@@ -54,6 +54,7 @@ func _ready() -> void:
 	damage_cooldown_timer.wait_time = damage_cooldown
 	damage_cooldown_timer.timeout.connect(func() -> void:
 		polygon_2d.color = original_color
+		set_collision_mask_value(1, true)
 		)
 	add_child(damage_cooldown_timer)
 
@@ -74,6 +75,7 @@ func _physics_process(delta: float) -> void:
 		if collider is Player and damage_cooldown_timer.is_stopped():
 			(collider as Player).health -= damage
 			damage_cooldown_timer.start()
+			set_collision_mask_value(1, false)
 			polygon_2d.color = cooldown_color
 	
 
