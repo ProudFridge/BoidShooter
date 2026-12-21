@@ -7,6 +7,12 @@ const SPEED: float = 50.0
 var player: Player
 var target_velocity: Vector2 = Vector2.ZERO
 var max_speed: float = 50
+var health: float = 100:
+	set(new_value):
+		if new_value > 0:
+			health = new_value
+		else:
+			die()
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),
@@ -46,3 +52,7 @@ func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	polygon.append(Vector2(0, -size.y / 2))
 	
 	return polygon
+
+
+func die() -> void:
+	queue_free()
