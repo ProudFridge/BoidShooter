@@ -67,6 +67,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	
+	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
+	# Or make it so that boids calm down after attacking the player
 	for i: int in _boids.size():
 		var added_velocity: Vector2 = Vector2.ZERO
 		

@@ -6,6 +6,9 @@ const JUMP_VELOCITY: float = -400.0
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 @onready var health_bar: ProgressBar = $HealthBar
 
+@onready var mesh_instance_2d: MeshInstance2D = $MeshInstance2D
+@onready var mesh: SphereMesh = mesh_instance_2d.mesh as SphereMesh
+
 var health: float = 100:
 	# Lose the game when health goes under 0 and update the health bar
 	set(new_value):
@@ -26,16 +29,22 @@ func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
 	health_bar.hide()
-
+	
+	
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	if direction:
-		velocity = direction * SPEED
+		#velocity = direction * SPEED
+		velocity = velocity.move_toward(direction * SPEED, 10)
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
-
+		velocity = velocity.move_toward(Vector2.ZERO, 10)
+	
+	mesh_instance_2d.scale.x = remap(velocity.length(), 0, SPEED, 20, 25)
+	mesh_instance_2d.scale.y = remap(velocity.length(), 0, SPEED, 20, 18)
+	mesh_instance_2d.rotation = velocity.angle()
+	
 	move_and_slide()
 
 
