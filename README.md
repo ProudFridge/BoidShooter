@@ -10,4 +10,4 @@ Currently, the only goal of the game is to kill all the boids. Future versions w
 ### Controls
 - W/A/S/D: Move up/left/down/right
 - Space: Shoot bullets towards the cursor position
-!(image.png)
+<img width="1920" height="1080" alt="img" src="image.png">
