@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://clr0c0kbeg6i8"]
+
+[ext_resource type="Script" uid="uid://bpty8lttrhgtc" path="res://scenes/button_selection_component/button_selection_component.gd" id="1_owu5p"]
+
+[node name="ButtonSelectionComponent" type="Node" unique_id=1676552955]
+script = ExtResource("1_owu5p")

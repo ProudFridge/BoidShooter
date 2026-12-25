@@ -3,9 +3,7 @@
 [ext_resource type="Theme" uid="uid://cyodurw72j5fh" path="res://themes/main_menu_theme.tres" id="1_fsom3"]
 [ext_resource type="Script" uid="uid://cimlt44emf2xb" path="res://scenes/main_menu/play_button.gd" id="2_0ebjn"]
 [ext_resource type="Script" uid="uid://eucnokl4cbj0" path="res://scenes/main_menu/quit_button.gd" id="3_ob46e"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_fsom3"]
-font_size = 48
+[ext_resource type="PackedScene" uid="uid://clr0c0kbeg6i8" path="res://scenes/button_selection_component/button_selection_component.tscn" id="4_uqeha"]
 
 [node name="MainMenu" type="Control" unique_id=831627690]
 layout_mode = 3
@@ -23,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.09239707, 0.09239706, 0.09239706, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=229234363]
 layout_mode = 1
@@ -36,10 +34,12 @@ offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_constants/margin_top = 60
 
-[node name="Label" type="Label" parent="MarginContainer2" unique_id=220891676]
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer2" unique_id=395266363]
 layout_mode = 2
-text = "Boid Shooter"
-label_settings = SubResource("LabelSettings_fsom3")
+theme_override_font_sizes/normal_font_size = 48
+text = "Kill the Boids"
+fit_content = true
+autowrap_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1965816250]
 layout_mode = 1
@@ -62,12 +62,31 @@ theme_override_constants/separation = 16
 
 [node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=745278387]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../SettingsButton")
 text = "Play"
 script = ExtResource("2_0ebjn")
 
+[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/PlayButton" unique_id=1676552955 instance=ExtResource("4_uqeha")]
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=198415844]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+text = "Settings"
+
+[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/SettingsButton" unique_id=1224957594 instance=ExtResource("4_uqeha")]
+
 [node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1827610945]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
+focus_neighbor_top = NodePath("../SettingsButton")
+focus_neighbor_bottom = NodePath("../PlayButton")
 text = "Quit"
 script = ExtResource("3_ob46e")
+
+[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/QuitButton" unique_id=1830876573 instance=ExtResource("4_uqeha")]

@@ -1,12 +1,16 @@
 [gd_resource type="Theme" format=3 uid="uid://cyodurw72j5fh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nccvq"]
-bg_color = Color(0.30692264, 0.3069227, 0.30692258, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owu5p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ob46e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_45xvp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nccvq"]
 
 [resource]
 Button/font_sizes/font_size = 28
-Button/styles/normal = SubResource("StyleBoxFlat_nccvq")
+Button/styles/focus = SubResource("StyleBoxEmpty_owu5p")
+Button/styles/hover = SubResource("StyleBoxEmpty_ob46e")
+Button/styles/normal = SubResource("StyleBoxEmpty_45xvp")
+Button/styles/pressed = SubResource("StyleBoxEmpty_nccvq")

@@ -15,14 +15,15 @@ var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
 #var spawn_size: Vector2 = Vector2(4000, 4000)
 var spawn_size: Vector2 = Vector2(1000, 1000)
-var boid_amount: int = 100
+var boid_amount: int = 10
 
 # Variables used for the boids algorithm
 var _separation_range: float = 100
 var _separation_factor: float = 0.01
+#var _separation_factor: float = 1
 
 var _alignment_range: float = 100
-var _alignment_factor: float = 00.125
+var _alignment_factor: float = 0.125
 
 var _cohesion_range: float = 80
 var _cohesion_factor: float = 0.01
@@ -89,7 +90,7 @@ func _process(delta: float) -> void:
 			added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 			added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 			added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
-			added_velocity += player_attraction_rule(_boids[i])
+			#added_velocity += player_attraction_rule(_boids[i])
 		if global_state == 1:
 			#added_velocity += border_rule(_boids[i])
 		#added_velocity += player_avoidance_rule(_boids[i])

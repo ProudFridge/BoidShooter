@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 #	polygon_2d.draw_polyline(shape, border_color, 5)
 
 
-func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
+static func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	var polygon: PackedVector2Array = []
 	
 	polygon.append(Vector2(-size.x / 2, size.y / 2))
