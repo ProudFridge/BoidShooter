@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://cyodurw72j5fh" path="res://themes/main_menu_theme.tres" id="1_fsom3"]
 [ext_resource type="Script" uid="uid://cimlt44emf2xb" path="res://scenes/main_menu/play_button.gd" id="2_0ebjn"]
+[ext_resource type="Texture2D" uid="uid://bdr71bpfep4si" path="res://icon.svg" id="2_wem23"]
 [ext_resource type="Script" uid="uid://eucnokl4cbj0" path="res://scenes/main_menu/quit_button.gd" id="3_ob46e"]
 [ext_resource type="PackedScene" uid="uid://clr0c0kbeg6i8" path="res://scenes/button_selection_component/button_selection_component.tscn" id="4_uqeha"]
 
@@ -32,14 +33,25 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-theme_override_constants/margin_top = 60
+theme_override_constants/margin_top = 30
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer2" unique_id=395266363]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=1989353657]
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer2/HBoxContainer" unique_id=382148696]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("2_wem23")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer2/HBoxContainer" unique_id=395266363]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, 0)
 theme_override_font_sizes/normal_font_size = 48
 text = "Kill the Boids"
 fit_content = true
 autowrap_mode = 0
+vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1965816250]
 layout_mode = 1

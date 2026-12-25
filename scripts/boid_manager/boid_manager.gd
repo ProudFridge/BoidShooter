@@ -14,8 +14,8 @@ var _boids: Array[Boid] = []
 var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
 #var spawn_size: Vector2 = Vector2(4000, 4000)
-var spawn_size: Vector2 = Vector2(1000, 1000)
-var boid_amount: int = 10
+var spawn_size: Vector2 = Vector2(600, 400)
+var boid_amount: int = 100
 
 # Variables used for the boids algorithm
 var _separation_range: float = 100

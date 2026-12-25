@@ -23,6 +23,7 @@ func _ready() -> void:
 	button.focus_exited.connect(_on_play_button_focus_exited)
 	button.draw.connect(_on_button_draw)
 
+
 func _process(delta: float) -> void:
 	if separation_tween && separation_tween.is_running():
 		button.queue_redraw()
@@ -32,8 +33,6 @@ func _on_play_button_mouse_entered() -> void:
 
 func _on_play_button_focus_entered() -> void:
 	is_focused = true
-	
-	print(button.name, " focus entered")
 	
 	current_separation = initial_separation
 	
