@@ -13,9 +13,9 @@ var state_timer2: Timer = Timer.new()
 var _boids: Array[Boid] = []
 var _player: Player
 #var spawn_size: Vector2 = Vector2(4000, 4000)
-var spawn_size: Vector2 = Vector2(4000, 4000)
-#var boid_amount: int = 100
-var boid_amount: int = 200
+#var spawn_size: Vector2 = Vector2(4000, 4000)
+var spawn_size: Vector2 = Vector2(1000, 1000)
+var boid_amount: int = 100
 
 # Variables used for the boids algorithm
 var _separation_range: float = 100
@@ -46,35 +46,50 @@ func _ready() -> void:
 		
 		add_child(boid)
 	
-	add_child(state_timer1)
-	add_child(state_timer2)
-	
-	state_timer1.wait_time = state_time1
-	state_timer2.wait_time = state_time2
-	
-	state_timer1.timeout.connect(func() -> void:
-		_increment_global_state()
-		state_timer2.start()
-		)
-	
-	state_timer2.timeout.connect(func() -> void:
-		_increment_global_state()
-		state_timer1.start()
-		)
-	
-	state_timer1.start()
+	# Switch states
+	#add_child(state_timer1)
+	#add_child(state_timer2)
+	#
+	#state_timer1.wait_time = state_time1
+	#state_timer2.wait_time = state_time2
+	#
+	#state_timer1.timeout.connect(func() -> void:
+	#	_increment_global_state()
+	#	state_timer2.start()
+	#	)
+	#
+	#state_timer2.timeout.connect(func() -> void:
+	#	_increment_global_state()
+	#	state_timer1.start()
+	#	)
+	#
+	#state_timer1.start()
 
 func _process(delta: float) -> void:
 	
 	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
 	# Or make it so that boids calm down after attacking the player
 	for i: int in _boids.size():
+		if _boids[i].global_position.x < 0:
+			_boids[i].global_position.x = spawn_size.x
+			#velocity.x += (0 - boid.global_position.x)
+		if _boids[i].global_position.x > spawn_size.x:
+			_boids[i].global_position.x = 0
+			#velocity.x += (spawn_size.x - boid.global_position.x)
+		if _boids[i].global_position.y > spawn_size.y:
+			_boids[i].global_position.y = 0
+			#velocity.y += (spawn_size.y - boid.global_position.y)
+		if _boids[i].global_position.y < 0:
+			_boids[i].global_position.y = spawn_size.y
+		
+		
 		var added_velocity: Vector2 = Vector2.ZERO
 		
 		if global_state == 0:
 			added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 			added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 			added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
+			added_velocity += player_attraction_rule(_boids[i])
 		if global_state == 1:
 			#added_velocity += border_rule(_boids[i])
 		#added_velocity += player_avoidance_rule(_boids[i])
@@ -180,4 +195,3 @@ func player_attraction_rule(boid: Boid) -> Vector2:
 
 func _increment_global_state() -> void:
 	global_state = (global_state + 1) % 2
-	print(global_state)

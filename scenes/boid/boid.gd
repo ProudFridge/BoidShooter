@@ -5,12 +5,14 @@ extends CharacterBody2D
 
 const SPEED: float = 50.0
 var target_velocity: Vector2 = Vector2.ZERO
-var max_speed: float = 50
+var max_speed: float = 200
 
 var damage: float = 20
 var damage_cooldown: float = 5
 var damage_cooldown_timer: Timer = Timer.new()
-var original_color: Color = Color.DIM_GRAY
+
+var original_color: Color = Color.WHITE
+var border_color: Color = Color.BLACK
 var cooldown_color: Color = Color.DARK_GRAY
 
 var health: float = 100:
@@ -76,9 +78,13 @@ func _physics_process(delta: float) -> void:
 			damage_cooldown_timer.start()
 			# TODO: Maybe use this to make the boids pierce through the player
 			#set_collision_mask_value(1, false)
-			velocity = velocity.bounce(collision.get_normal()) * 1000
+			velocity = velocity.bounce(collision.get_normal())
 			polygon_2d.color = cooldown_color
 	
+
+#func _draw() -> void:
+#	polygon_2d.draw_polyline(shape, border_color, 5)
+
 
 func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 	var polygon: PackedVector2Array = []
