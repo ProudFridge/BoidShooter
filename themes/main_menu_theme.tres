@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cyodurw72j5fh"]
 
+[ext_resource type="FontFile" uid="uid://bvfgdtiovikck" path="res://assets/fonts/Major_Mono_Display/MajorMonoDisplay-Regular.ttf" id="1_nccvq"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owu5p"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ob46e"]
@@ -9,8 +11,13 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nccvq"]
 
 [resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_focus_color = Color(0.4820581, 0.59778535, 1, 1)
+Button/colors/font_hover_color = Color(0.48235294, 0.59607846, 1, 1)
 Button/font_sizes/font_size = 28
+Button/fonts/font = ExtResource("1_nccvq")
 Button/styles/focus = SubResource("StyleBoxEmpty_owu5p")
 Button/styles/hover = SubResource("StyleBoxEmpty_ob46e")
 Button/styles/normal = SubResource("StyleBoxEmpty_45xvp")
 Button/styles/pressed = SubResource("StyleBoxEmpty_nccvq")
+RichTextLabel/fonts/normal_font = ExtResource("1_nccvq")
