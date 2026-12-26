@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dabscfxw2nqiq" path="res://scenes/game/ui/restart_button.gd" id="3_0sr1o"]
 [ext_resource type="Script" uid="uid://8wp47u26gofe" path="res://scenes/game/ui/game_lost_container.gd" id="3_kelw5"]
 [ext_resource type="Theme" uid="uid://by6qa5uoe8j3w" path="res://themes/game_lost_theme.tres" id="3_lfrn8"]
+[ext_resource type="FontFile" uid="uid://bvfgdtiovikck" path="res://assets/fonts/Major_Mono_Display/MajorMonoDisplay-Regular.ttf" id="6_5i0tg"]
 
 [node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
 script = ExtResource("1_7h61r")
@@ -75,8 +76,9 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("6_5i0tg")
 bbcode_enabled = true
-text = "[wave][color=red]Kill the Boids![/color]"
+text = "[fade start=4 length=18][color=red]Kill the Boids![/color]"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1

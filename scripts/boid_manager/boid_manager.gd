@@ -5,15 +5,9 @@ const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 
 # TODO: move this into an enum or even its own class
 var global_state: int = 0
-var state_time1: float = 5
-var state_time2: float = 5
-var state_timer1: Timer = Timer.new()
-var state_timer2: Timer = Timer.new()
 
 var _boids: Array[Boid] = []
 var _player: Player
-#var spawn_size: Vector2 = Vector2(4000, 4000)
-#var spawn_size: Vector2 = Vector2(4000, 4000)
 var spawn_size: Vector2 = Vector2(600, 400)
 var boid_amount: int = 100
 
@@ -46,25 +40,7 @@ func _ready() -> void:
 				)
 		
 		add_child(boid)
-	
-	# Switch states
-	#add_child(state_timer1)
-	#add_child(state_timer2)
-	#
-	#state_timer1.wait_time = state_time1
-	#state_timer2.wait_time = state_time2
-	#
-	#state_timer1.timeout.connect(func() -> void:
-	#	_increment_global_state()
-	#	state_timer2.start()
-	#	)
-	#
-	#state_timer2.timeout.connect(func() -> void:
-	#	_increment_global_state()
-	#	state_timer1.start()
-	#	)
-	#
-	#state_timer1.start()
+
 
 func _process(delta: float) -> void:
 	

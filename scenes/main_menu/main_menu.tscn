@@ -102,3 +102,27 @@ text = "Quit"
 script = ExtResource("3_ob46e")
 
 [node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/QuitButton" unique_id=1830876573 instance=ExtResource("4_uqeha")]
+
+[node name="VersionMarginContainer" type="MarginContainer" parent="." unique_id=1969893195]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VersionLabel" type="RichTextLabel" parent="VersionMarginContainer" unique_id=207311199]
+layout_mode = 2
+text = "v0.0.1"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+vertical_alignment = 2

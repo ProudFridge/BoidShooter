@@ -13,7 +13,7 @@ var damage_cooldown_timer: Timer = Timer.new()
 
 var original_color: Color = Color.WHITE
 var border_color: Color = Color.BLACK
-var cooldown_color: Color = Color.DARK_GRAY
+var cooldown_color: Color = Color.DARK_SLATE_GRAY
 
 var health: float = 100:
 	set(new_value):
