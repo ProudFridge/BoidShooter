@@ -12,7 +12,7 @@ var spawn_size: Vector2 = Vector2(600, 400)
 var boid_amount: int = 100
 
 # Variables used for the boids algorithm
-var _separation_range: float = 100
+var _separation_range: float = 50
 var _separation_factor: float = 0.01
 #var _separation_factor: float = 1
 
@@ -66,6 +66,7 @@ func _process(delta: float) -> void:
 			added_velocity += seperation_rule(_boids[i], _separation_range, _separation_factor)
 			added_velocity += alignment_rule(_boids[i], _alignment_range, _alignment_factor)
 			added_velocity += cohesion_rule(_boids[i], _cohesion_range, _cohesion_factor)
+			#added_velocity += player_avoidance_rule(_boids[i])
 			#added_velocity += player_attraction_rule(_boids[i])
 		if global_state == 1:
 			#added_velocity += border_rule(_boids[i])
@@ -85,7 +86,8 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 			var distance: float = (other_boid.global_position - boid.global_position).length()
 			
 			if distance < separation_range && distance > 0:
-				velocity += (boid.global_position - other_boid.global_position) * (1 / distance)
+				#velocity += (boid.global_position - other_boid.global_position) * (1 / distance)
+				velocity += (boid.global_position - other_boid.global_position)
 	
 	return velocity * separation_factor
 
@@ -148,13 +150,12 @@ func border_rule(boid: Boid) -> Vector2:
 	return velocity * turn_factor
 
 var player_avoidance: float = 2 
-var player_avoidance_range: float = 200
+var player_avoidance_range: float = 50
 func player_avoidance_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO
 	
 	if (boid.global_position - _player.global_position).length() < player_avoidance_range:
-		#velocity += (boid.global_position - _player.global_position) * player_avoidance
-		velocity += (boid.global_position - _player.global_position) * player_avoidance
+		velocity += (boid.global_position - _player.global_position) * (1 / (boid.global_position - _player.global_position).length()) * player_avoidance
 	
 	return velocity
 	

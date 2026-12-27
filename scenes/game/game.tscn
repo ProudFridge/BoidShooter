@@ -58,14 +58,14 @@ layout_mode = 2
 [node name="Label" type="Label" parent="GameLost/GameLostContainer/VBoxContainer" unique_id=843056658]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Game Lost"
+text = "game lost"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RestartButton" type="Button" parent="GameLost/GameLostContainer/VBoxContainer" unique_id=819241768]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Restart?"
+text = "restart?"
 script = ExtResource("3_0sr1o")
 
 [node name="Header" type="CanvasLayer" parent="." unique_id=1225128882]
