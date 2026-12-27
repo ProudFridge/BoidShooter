@@ -11,9 +11,11 @@ var damage: float = 20
 var damage_cooldown: float = 5
 var damage_cooldown_timer: Timer = Timer.new()
 
-var original_color: Color = Color.WHITE
-var border_color: Color = Color.AQUA
-var cooldown_color: Color = Color.DARK_SLATE_GRAY
+var original_color: Color = Color.BLACK
+var border_color: Color = Color.WHITE
+var cooldown_color: Color = Color.BLACK
+var cooldown_border_color: Color = Color.DARK_SLATE_GRAY
+var current_border_color: Color = border_color
 
 var health: float = 100:
 	set(new_value):
@@ -31,7 +33,7 @@ var shape: PackedVector2Array = [
 	Vector2(0,10)
 ]
 
-var hull_shape: PackedVector2Array = shape.duplicate()
+var hull_shape: PackedVector2Array
 
 @onready var collision_polygon_2d: CollisionPolygon2D = $CollisionPolygon2D
 @onready var polygon_2d: Polygon2D = $Polygon2D
@@ -39,7 +41,6 @@ var hull_shape: PackedVector2Array = shape.duplicate()
 @onready var border: Node2D = $Border
 
 func _ready() -> void:
-	hull_shape.append(shape[0])
 	
 	border.draw.connect(_on_border_draw)
 	#target_velocity = Vector2.from_angle(randf_rangce(-PI, PI)) * 100
@@ -47,6 +48,9 @@ func _ready() -> void:
 	#shape = _create_triangle_shape(Vector2(10, 10))
 	#shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
 	shape = _create_triangle_shape(Vector2(10, 20))
+	hull_shape = shape.duplicate()
+	hull_shape.append(shape[0])
+	
 	collision_polygon_2d.polygon = shape
 	polygon_2d.polygon = shape
 	polygon_2d.color = original_color
@@ -61,6 +65,7 @@ func _ready() -> void:
 	damage_cooldown_timer.wait_time = damage_cooldown
 	damage_cooldown_timer.timeout.connect(func() -> void:
 		polygon_2d.color = original_color
+		current_border_color = border_color
 		#set_collision_mask_value(1, true)
 		)
 	add_child(damage_cooldown_timer)
@@ -88,10 +93,11 @@ func _physics_process(delta: float) -> void:
 			#set_collision_mask_value(1, false)
 			velocity = velocity.bounce(collision.get_normal())
 			polygon_2d.color = cooldown_color
+			current_border_color = cooldown_border_color
 	
 
 func _on_border_draw() -> void:
-	border.draw_polyline(shape, border_color, 2)
+	border.draw_polyline(hull_shape, current_border_color, 1)
 
 
 static func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
