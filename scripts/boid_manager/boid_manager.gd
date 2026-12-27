@@ -149,7 +149,7 @@ func border_rule(boid: Boid) -> Vector2:
 		
 	return velocity * turn_factor
 
-var player_avoidance: float = 2 
+var player_avoidance: float = 20
 var player_avoidance_range: float = 50
 func player_avoidance_rule(boid: Boid) -> Vector2:
 	var velocity: Vector2 = Vector2.ZERO

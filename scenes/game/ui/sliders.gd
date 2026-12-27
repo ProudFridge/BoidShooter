@@ -27,14 +27,14 @@ func _ready() -> void:
 	
 func _on_separation_slider_value_changed(value: float) -> void:
 	boid_manager._separation_factor = original_separation * value
-	separation_value_label.text = str(value) + "x"
+	separation_value_label.text = str(value) + "x " + str(boid_manager._separation_factor)
 
 
 func _on_alignment_slider_value_changed(value: float) -> void:
 	boid_manager._alignment_factor = original_alignment * value
-	alignment_value_label.text = str(value) + "x"
+	alignment_value_label.text = str(value) + "x " + str(boid_manager._alignment_factor)
 
 
 func _on_cohesion_slider_value_changed(value: float) -> void:
 	boid_manager._cohesion_factor = original_cohesion * value
-	cohesion_value_label.text = str(value) + "x"
+	cohesion_value_label.text = str(value) + "x " + str(boid_manager._cohesion_factor)

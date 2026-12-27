@@ -91,8 +91,8 @@ vertical_alignment = 1
 [node name="Sliders" type="CanvasLayer" parent="." unique_id=1571694923]
 
 [node name="Sliders" type="HBoxContainer" parent="Sliders" unique_id=2036129031]
-offset_right = 215.0
-offset_bottom = 56.0
+offset_right = 382.0
+offset_bottom = 74.0
 theme = ExtResource("7_bdhmt")
 script = ExtResource("8_87uf6")
 
@@ -166,14 +166,17 @@ autowrap_mode = 0
 process_mode = 3
 
 [node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=2121759074]
+visible = false
+modulate = Color(1, 1, 1, 0.7529412)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7529412)
+color = Color(0, 0, 0, 1)
 
 [node name="PauseMenuContainer" type="PanelContainer" parent="PauseMenu" unique_id=1309046017]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

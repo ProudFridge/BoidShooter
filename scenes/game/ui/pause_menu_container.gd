@@ -7,7 +7,6 @@ func _ready() -> void:
 	color_rect.hide()
 	hide()
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -17,5 +16,4 @@ func _input(event: InputEvent) -> void:
 		get_tree().paused = !get_tree().paused
 		visible = !visible
 		color_rect.visible = !color_rect.visible
-		
 		
