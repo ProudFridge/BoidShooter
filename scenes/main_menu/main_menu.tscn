@@ -53,7 +53,7 @@ fit_content = true
 autowrap_mode = 0
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1965816250]
+[node name="ButtonsMarginContainer" type="MarginContainer" parent="." unique_id=1965816250]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -67,12 +67,12 @@ offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=806360847]
+[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="ButtonsMarginContainer" unique_id=806360847]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=745278387]
+[node name="PlayButton" type="Button" parent="ButtonsMarginContainer/ButtonsVBoxContainer" unique_id=745278387]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
@@ -81,18 +81,18 @@ focus_neighbor_bottom = NodePath("../SettingsButton")
 text = "Play"
 script = ExtResource("2_0ebjn")
 
-[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/PlayButton" unique_id=1676552955 instance=ExtResource("4_uqeha")]
+[node name="ButtonSelectionComponent" parent="ButtonsMarginContainer/ButtonsVBoxContainer/PlayButton" unique_id=1676552955 instance=ExtResource("4_uqeha")]
 
-[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=198415844]
+[node name="SettingsButton" type="Button" parent="ButtonsMarginContainer/ButtonsVBoxContainer" unique_id=198415844]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_neighbor_top = NodePath("../PlayButton")
 focus_neighbor_bottom = NodePath("../QuitButton")
 text = "Settings"
 
-[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/SettingsButton" unique_id=1224957594 instance=ExtResource("4_uqeha")]
+[node name="ButtonSelectionComponent" parent="ButtonsMarginContainer/ButtonsVBoxContainer/SettingsButton" unique_id=1224957594 instance=ExtResource("4_uqeha")]
 
-[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1827610945]
+[node name="QuitButton" type="Button" parent="ButtonsMarginContainer/ButtonsVBoxContainer" unique_id=1827610945]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
@@ -101,7 +101,7 @@ focus_neighbor_bottom = NodePath("../PlayButton")
 text = "Quit"
 script = ExtResource("3_ob46e")
 
-[node name="ButtonSelectionComponent" parent="MarginContainer/VBoxContainer/QuitButton" unique_id=1830876573 instance=ExtResource("4_uqeha")]
+[node name="ButtonSelectionComponent" parent="ButtonsMarginContainer/ButtonsVBoxContainer/QuitButton" unique_id=1830876573 instance=ExtResource("4_uqeha")]
 
 [node name="VersionMarginContainer" type="MarginContainer" parent="." unique_id=1969893195]
 layout_mode = 1

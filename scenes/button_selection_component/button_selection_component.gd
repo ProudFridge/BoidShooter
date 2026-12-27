@@ -17,6 +17,8 @@ func _ready() -> void:
 	else:
 		push_warning("Parent of a ButtonSelectionComponent must be of type Button")
 	
+	button.offset_transform_enabled = true
+	
 	# Connect the signal
 	# TODO: fix so the selectors appear when the button is also hovered, focused
 	button.mouse_entered.connect(_on_play_button_mouse_entered)
@@ -45,9 +47,10 @@ func _on_play_button_focus_entered() -> void:
 	separation_tween.set_ease(Tween.EASE_OUT)
 	separation_tween.set_trans(Tween.TRANS_CUBIC)
 
-
+	
 func _on_play_button_focus_exited() -> void:
 	is_focused = false
+	button.offset_transform_scale = Vector2.ONE
 
 func _on_button_draw() -> void:
 	if is_focused:

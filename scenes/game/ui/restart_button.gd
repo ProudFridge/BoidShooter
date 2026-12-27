@@ -8,3 +8,4 @@ func _ready() -> void:
 
 func _on_restart_button_pressed() -> void:
 	SwitcherSingleton.goto_scene("uid://bcqnokixb8lko")
+	get_tree().paused = false
