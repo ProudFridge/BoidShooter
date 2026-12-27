@@ -84,8 +84,8 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 		if boid != other_boid:
 			var distance: float = (other_boid.global_position - boid.global_position).length()
 			
-			if distance < separation_range:
-				velocity += boid.global_position - other_boid.global_position
+			if distance < separation_range && distance > 0:
+				velocity += (boid.global_position - other_boid.global_position) * (1 / distance)
 	
 	return velocity * separation_factor
 
