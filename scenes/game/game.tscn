@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://8wp47u26gofe" path="res://scenes/game/ui/game_lost_container.gd" id="3_kelw5"]
 [ext_resource type="Theme" uid="uid://by6qa5uoe8j3w" path="res://themes/game_lost_theme.tres" id="3_lfrn8"]
 [ext_resource type="FontFile" uid="uid://bvfgdtiovikck" path="res://assets/fonts/Major_Mono_Display/MajorMonoDisplay-Regular.ttf" id="6_5i0tg"]
+[ext_resource type="Theme" uid="uid://c8fyyvnwmfo7n" path="res://themes/sliders_theme.tres" id="7_bdhmt"]
+[ext_resource type="Script" uid="uid://dlp8nrebscc3u" path="res://scenes/game/ui/sliders.gd" id="8_87uf6"]
 
 [node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
 script = ExtResource("1_7h61r")
@@ -83,3 +85,77 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sliders" type="CanvasLayer" parent="." unique_id=1571694923]
+
+[node name="Sliders" type="HBoxContainer" parent="Sliders" unique_id=2036129031]
+offset_right = 215.0
+offset_bottom = 56.0
+theme = ExtResource("7_bdhmt")
+script = ExtResource("8_87uf6")
+
+[node name="LabelsContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=1551291130]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SeparationLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=1317214090]
+layout_mode = 2
+text = "Sep"
+fit_content = true
+autowrap_mode = 0
+
+[node name="AlignmentLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=418551567]
+layout_mode = 2
+text = "Ali"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CohesionLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=1521027229]
+layout_mode = 2
+text = "Coh"
+fit_content = true
+autowrap_mode = 0
+
+[node name="SlidersContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=1894826210]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SeparationSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=13870677]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+value = 1.0
+
+[node name="AlignmentSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=1285779113]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+value = 1.0
+
+[node name="CohesionSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=1897089834]
+layout_mode = 2
+max_value = 10.0
+step = 0.1
+value = 1.0
+
+[node name="ValueContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=134574113]
+layout_mode = 2
+
+[node name="SeparationValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=897127582]
+layout_mode = 2
+text = "1.0x"
+fit_content = true
+autowrap_mode = 0
+
+[node name="AlignmentValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=1991819502]
+layout_mode = 2
+text = "1.0x"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CohesionValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=1333188751]
+layout_mode = 2
+text = "1.0x"
+fit_content = true
+autowrap_mode = 0

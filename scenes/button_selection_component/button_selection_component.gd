@@ -5,7 +5,8 @@ extends Node
 
 var button: Button
 var is_focused: bool
-var initial_separation: float = 5
+var initial_separation: float = 8
+var time: float = 0.08
 var current_separation: float = initial_separation
 var padding: float = 10
 var separation_tween: Tween
@@ -40,7 +41,7 @@ func _on_play_button_focus_entered() -> void:
 		separation_tween.kill()
 	
 	separation_tween = get_tree().create_tween()
-	separation_tween.tween_property(self, "current_separation", 0, 0.05)
+	separation_tween.tween_property(self, "current_separation", 0, time)
 	separation_tween.set_ease(Tween.EASE_OUT)
 	separation_tween.set_trans(Tween.TRANS_CUBIC)
 

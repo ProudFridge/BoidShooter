@@ -12,7 +12,7 @@ var damage_cooldown: float = 5
 var damage_cooldown_timer: Timer = Timer.new()
 
 var original_color: Color = Color.WHITE
-var border_color: Color = Color.BLACK
+var border_color: Color = Color.AQUA
 var cooldown_color: Color = Color.DARK_SLATE_GRAY
 
 var health: float = 100:
@@ -31,11 +31,17 @@ var shape: PackedVector2Array = [
 	Vector2(0,10)
 ]
 
+var hull_shape: PackedVector2Array = shape.duplicate()
+
 @onready var collision_polygon_2d: CollisionPolygon2D = $CollisionPolygon2D
 @onready var polygon_2d: Polygon2D = $Polygon2D
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var border: Node2D = $Border
 
 func _ready() -> void:
+	hull_shape.append(shape[0])
+	
+	border.draw.connect(_on_border_draw)
 	#target_velocity = Vector2.from_angle(randf_rangce(-PI, PI)) * 100
 	
 	#shape = _create_triangle_shape(Vector2(10, 10))
@@ -66,6 +72,8 @@ func _physics_process(delta: float) -> void:
 	
 	collision_polygon_2d.rotation = velocity.angle() + PI / 2
 	polygon_2d.rotation = velocity.angle() + PI / 2
+	border.rotation = velocity.angle() + PI / 2
+	border.queue_redraw()
 	
 	velocity = velocity.limit_length(max_speed)
 	
@@ -82,8 +90,8 @@ func _physics_process(delta: float) -> void:
 			polygon_2d.color = cooldown_color
 	
 
-#func _draw() -> void:
-#	polygon_2d.draw_polyline(shape, border_color, 5)
+func _on_border_draw() -> void:
+	border.draw_polyline(shape, border_color, 2)
 
 
 static func _create_triangle_shape(size: Vector2) -> PackedVector2Array:

@@ -29,3 +29,5 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_ojd0c")
 show_percentage = false
+
+[node name="Border" type="Node2D" parent="." unique_id=1679429735]
