@@ -25,7 +25,12 @@ class Rectangle:
 				point.x >= center.x - half_size.x &&
 				point.y < center.y + half_size.y &&
 				point.y >= center.y - half_size.y)
-
+	
+	func intersects_rectangle(rectangle: Rectangle) -> bool:
+		return !(rectangle.center.x - rectangle.half_size.x > center.x + half_size.x ||
+		 	rectangle.center.x + rectangle.half_size.x < center.x - half_size.x ||
+			rectangle.center.y - rectangle.half_size.y > center.y + half_size.y ||
+			rectangle.center.y + rectangle.half_size.y < center.y - half_size.y)
 
 ## [param p_boundary] represents a Rect2 whose position is the center and size is the half-dimensions of each quadtree
 func _init(p_boundary: Rectangle, p_capacity: int) -> void:
@@ -67,6 +72,27 @@ func subdivide() -> void:
 	top_right = Quadtree.new(top_right_boundary, capacity)
 	bottom_left = Quadtree.new(bottom_left_boundary, capacity)
 	bottom_right = Quadtree.new(bottom_right_boundary, capacity)
+
+
+func query(range: Rectangle) -> Array[Node2D]:
+	var nodes_in_range: Array[Node2D] = []
+	
+	if !boundary.intersects_rectangle(range):
+		return nodes_in_range
+	
+	for node: Node2D in nodes:
+		if range.has_point(node.global_position):
+			nodes_in_range.append(node)
+	
+	if top_left == null:
+		return nodes_in_range
+	else:
+		nodes_in_range.append_array(top_left.query(range))
+		nodes_in_range.append_array(top_right.query(range))
+		nodes_in_range.append_array(bottom_left.query(range))
+		nodes_in_range.append_array(bottom_right.query(range))
+	
+	return nodes_in_range
 
 
 func _draw() -> void:

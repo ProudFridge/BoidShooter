@@ -1,5 +1,5 @@
 class_name BoidManager
-extends Node
+extends Node2D
 
 const BOID: Resource = preload("uid://b2vaf50d4pfkd")
 
@@ -42,13 +42,22 @@ func _ready() -> void:
 		
 		add_child(boid)
 		
-	for boid: Boid in _boids:
-		quadtree.insert(boid)
-	print(quadtree.boundary.half_size)
-	print(quadtree.nodes.size())
+	_rebuild_quadtree()
 	add_child(quadtree)
+	
+
+var range_center: Vector2 = Vector2(200,400)
+var range_size: Vector2 = Vector2(50, 50)
+func _draw() -> void:
+	draw_rect(Rect2(range_center - range_size, range_size * 2), Color.AQUAMARINE, false)
+	var nodes: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(range_center, range_size))
+	for node: Node2D in nodes:
+		draw_circle(node.global_position, 10, Color.AQUA)
+	
 
 func _process(delta: float) -> void:
+	range_center = get_local_mouse_position()
+	queue_redraw()
 	_rebuild_quadtree()
 	
 	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
