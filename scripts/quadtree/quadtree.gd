@@ -28,8 +28,9 @@ class Rectangle:
 				point.y >= center.y - half_size.y)
 
 ## [param p_boundary] represents a Rect2 whose position is the center and size is the half-dimensions of each quadtree
-func _init(p_boundary: Rectangle) -> void:
+func _init(p_boundary: Rectangle, p_capacity: int = capacity) -> void:
 	self.boundary = p_boundary
+	self.capacity = p_capacity
 	
 
 ## Inserts a node into the appropriate quad of a quadtree, splitting it if necessary
@@ -39,7 +40,7 @@ func insert(node: Node2D) -> bool:
 		return false
 	
 	# Add the node if there's space and the quadtree has no subdivisions
-	if (nodes.size() <= capacity && top_left == null):
+	if (nodes.size() < capacity && top_left == null):
 		nodes.append(node)
 		return true
 	else:
@@ -66,3 +67,32 @@ func subdivide() -> void:
 	top_right = Quadtree.new(top_right_boundary)
 	bottom_left = Quadtree.new(bottom_left_boundary)
 	bottom_right = Quadtree.new(bottom_right_boundary)
+
+
+func get_total_points() -> int:
+	var total: int = 0
+	
+	
+	
+	return total
+
+
+func _draw() -> void:
+	var rectangles: Array[Rectangle] = _get_rectangles()
+	for rectangle: Quadtree.Rectangle in rectangles:
+		draw_rect(Rect2(rectangle.center - rectangle.half_size, rectangle.half_size * 2), Color.BLUE, false)
+	print("drawn")
+
+
+	
+func _get_rectangles() -> Array[Rectangle]:
+	var array: Array[Rectangle] = []
+	array.append(boundary)
+	
+	if top_left != null:
+		array.append_array(top_left._get_rectangles())
+		array.append_array(top_right._get_rectangles())
+		array.append_array(bottom_left._get_rectangles())
+		array.append_array(bottom_right._get_rectangles())
+	
+	return array

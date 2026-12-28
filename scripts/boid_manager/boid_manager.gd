@@ -10,6 +10,8 @@ var _boids: Array[Boid] = []
 var _player: Player
 var spawn_size: Vector2 = Vector2(600, 400)
 var boid_amount: int = 100
+#var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 4)
+var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, Vector2(1000, 1000)), 4)
 
 # Variables used for the boids algorithm
 var _separation_range: float = 50
@@ -40,10 +42,14 @@ func _ready() -> void:
 				)
 		
 		add_child(boid)
-
+		
+	for i: int in 100:
+		quadtree.insert(_boids[i])
+	print(quadtree.boundary.half_size)
+	print(quadtree.nodes.size())
+	add_child(quadtree)
 
 func _process(delta: float) -> void:
-	
 	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
 	# Or make it so that boids calm down after attacking the player
 	for i: int in _boids.size():
