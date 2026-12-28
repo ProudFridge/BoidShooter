@@ -49,8 +49,10 @@ func _ready() -> void:
 var range_center: Vector2 = Vector2(200,400)
 var range_size: Vector2 = Vector2(50, 50)
 func _draw() -> void:
-	draw_rect(Rect2(range_center - range_size, range_size * 2), Color.AQUAMARINE, false)
-	var nodes: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(range_center, range_size))
+	#draw_rect(Rect2(range_center - range_size, range_size * 2), Color.AQUAMARINE, false)
+	draw_circle(range_center, 50, Color.AQUA, false)
+	#var nodes: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(range_center, range_size))
+	var nodes: Array[Node2D] = quadtree.query_radius(range_center, 50)
 	for node: Node2D in nodes:
 		draw_circle(node.global_position, 10, Color.AQUA)
 	

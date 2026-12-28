@@ -74,6 +74,7 @@ func subdivide() -> void:
 	bottom_right = Quadtree.new(bottom_right_boundary, capacity)
 
 
+## Find all nodes that are within a rectangular boundary
 func query(range: Rectangle) -> Array[Node2D]:
 	var nodes_in_range: Array[Node2D] = []
 	
@@ -92,6 +93,17 @@ func query(range: Rectangle) -> Array[Node2D]:
 		nodes_in_range.append_array(bottom_left.query(range))
 		nodes_in_range.append_array(bottom_right.query(range))
 	
+	return nodes_in_range
+
+
+## Find all points that are within a circular boundary
+func query_radius(center: Vector2, radius: float) -> Array[Node2D]:
+	var nodes_in_range: Array[Node2D] = query(Rectangle.new(center, Vector2(radius, radius)))
+	
+	for node: Node2D in nodes_in_range:
+		if node.global_position.distance_to(center) > radius:
+			nodes_in_range.erase(node)
+			
 	return nodes_in_range
 
 
