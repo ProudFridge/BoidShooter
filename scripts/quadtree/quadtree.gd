@@ -2,7 +2,7 @@ class_name Quadtree
 extends Node2D
 # Implemented using the pseudocode on wikipedia on TheCodingTrain's series on this topic
 
-var capacity: int = 4
+var capacity: int
 
 var boundary: Rectangle
 var nodes: Array[Node2D] = []
@@ -28,7 +28,7 @@ class Rectangle:
 				point.y >= center.y - half_size.y)
 
 ## [param p_boundary] represents a Rect2 whose position is the center and size is the half-dimensions of each quadtree
-func _init(p_boundary: Rectangle, p_capacity: int = capacity) -> void:
+func _init(p_boundary: Rectangle, p_capacity: int) -> void:
 	self.boundary = p_boundary
 	self.capacity = p_capacity
 	
@@ -63,10 +63,10 @@ func subdivide() -> void:
 	var bottom_left_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x - boundary.half_size.x / 2, boundary.center.y + boundary.half_size.y / 2), boundary.half_size / 2)
 	var bottom_right_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x + boundary.half_size.x / 2, boundary.center.y + boundary.half_size.y / 2), boundary.half_size / 2)
 	
-	top_left = Quadtree.new(top_left_boundary)
-	top_right = Quadtree.new(top_right_boundary)
-	bottom_left = Quadtree.new(bottom_left_boundary)
-	bottom_right = Quadtree.new(bottom_right_boundary)
+	top_left = Quadtree.new(top_left_boundary, capacity)
+	top_right = Quadtree.new(top_right_boundary, capacity)
+	bottom_left = Quadtree.new(bottom_left_boundary, capacity)
+	bottom_right = Quadtree.new(bottom_right_boundary, capacity)
 
 
 func get_total_points() -> int:
@@ -81,10 +81,10 @@ func _draw() -> void:
 	var rectangles: Array[Rectangle] = _get_rectangles()
 	for rectangle: Quadtree.Rectangle in rectangles:
 		draw_rect(Rect2(rectangle.center - rectangle.half_size, rectangle.half_size * 2), Color.BLUE, false)
-	print("drawn")
 
 
-	
+## Returns the list of rectangles used as the boundaries for the quadtree
+## This method is used to draw each quadrant of the quadtree
 func _get_rectangles() -> Array[Rectangle]:
 	var array: Array[Rectangle] = []
 	array.append(boundary)

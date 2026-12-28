@@ -10,8 +10,9 @@ extends HBoxContainer
 @onready var alignment_value_label: RichTextLabel = $ValueContainer/AlignmentValueLabel
 @onready var cohesion_value_label: RichTextLabel = $ValueContainer/CohesionValueLabel
 
-# Maybe changed to use a game_manager node or something
-@onready var game: Node2D = $"../.."
+# Maybe change to use a game_manager node or something
+# TODO: find a better solution
+@onready var game: Node2D = $"../../.."
 @onready var boid_manager: BoidManager = game.boid_manager
 
 @onready var original_separation: float = boid_manager._separation_factor

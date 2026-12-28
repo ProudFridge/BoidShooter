@@ -9,6 +9,7 @@
 [ext_resource type="Theme" uid="uid://c8fyyvnwmfo7n" path="res://themes/sliders_theme.tres" id="7_bdhmt"]
 [ext_resource type="Script" uid="uid://dlp8nrebscc3u" path="res://scenes/game/ui/sliders.gd" id="8_87uf6"]
 [ext_resource type="Script" uid="uid://bwpu4ua1ncu3d" path="res://scenes/game/ui/pause_menu_container.gd" id="9_2a8rs"]
+[ext_resource type="Script" uid="uid://bxie1bqx1462r" path="res://scenes/game/ui/quadtree_visibility.gd" id="9_kp23o"]
 [ext_resource type="Script" uid="uid://djreigaxthg2a" path="res://scenes/game/ui/main_menu_button.gd" id="10_4j704"]
 
 [node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
@@ -88,77 +89,93 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sliders" type="CanvasLayer" parent="." unique_id=1571694923]
+[node name="Controls" type="CanvasLayer" parent="." unique_id=1571694923]
 
-[node name="Sliders" type="HBoxContainer" parent="Sliders" unique_id=2036129031]
-offset_right = 382.0
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls" unique_id=236588862]
+offset_right = 327.0
 offset_bottom = 74.0
 theme = ExtResource("7_bdhmt")
+
+[node name="Sliders" type="HBoxContainer" parent="Controls/VBoxContainer" unique_id=2036129031]
+layout_mode = 2
 script = ExtResource("8_87uf6")
 
-[node name="LabelsContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=1551291130]
+[node name="LabelsContainer" type="VBoxContainer" parent="Controls/VBoxContainer/Sliders" unique_id=1551291130]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="SeparationLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=1317214090]
+[node name="SeparationLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=1317214090]
 layout_mode = 2
 text = "Sep"
 fit_content = true
 autowrap_mode = 0
 
-[node name="AlignmentLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=418551567]
+[node name="AlignmentLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=418551567]
 layout_mode = 2
 text = "Ali"
 fit_content = true
 autowrap_mode = 0
 
-[node name="CohesionLabel" type="RichTextLabel" parent="Sliders/Sliders/LabelsContainer" unique_id=1521027229]
+[node name="CohesionLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=1521027229]
 layout_mode = 2
 text = "Coh"
 fit_content = true
 autowrap_mode = 0
 
-[node name="SlidersContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=1894826210]
+[node name="SlidersContainer" type="VBoxContainer" parent="Controls/VBoxContainer/Sliders" unique_id=1894826210]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="SeparationSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=13870677]
+[node name="SeparationSlider" type="HSlider" parent="Controls/VBoxContainer/Sliders/SlidersContainer" unique_id=13870677]
 layout_mode = 2
 max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="AlignmentSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=1285779113]
+[node name="AlignmentSlider" type="HSlider" parent="Controls/VBoxContainer/Sliders/SlidersContainer" unique_id=1285779113]
 layout_mode = 2
 max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="CohesionSlider" type="HSlider" parent="Sliders/Sliders/SlidersContainer" unique_id=1897089834]
+[node name="CohesionSlider" type="HSlider" parent="Controls/VBoxContainer/Sliders/SlidersContainer" unique_id=1897089834]
 layout_mode = 2
 max_value = 10.0
 step = 0.1
 value = 1.0
 
-[node name="ValueContainer" type="VBoxContainer" parent="Sliders/Sliders" unique_id=134574113]
+[node name="ValueContainer" type="VBoxContainer" parent="Controls/VBoxContainer/Sliders" unique_id=134574113]
 layout_mode = 2
 
-[node name="SeparationValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=897127582]
+[node name="SeparationValueLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/ValueContainer" unique_id=897127582]
 layout_mode = 2
 text = "1.0x"
 fit_content = true
 autowrap_mode = 0
 
-[node name="AlignmentValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=1991819502]
+[node name="AlignmentValueLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/ValueContainer" unique_id=1991819502]
 layout_mode = 2
 text = "1.0x"
 fit_content = true
 autowrap_mode = 0
 
-[node name="CohesionValueLabel" type="RichTextLabel" parent="Sliders/Sliders/ValueContainer" unique_id=1333188751]
+[node name="CohesionValueLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/ValueContainer" unique_id=1333188751]
 layout_mode = 2
 text = "1.0x"
+fit_content = true
+autowrap_mode = 0
+
+[node name="QuadtreeVisibility" type="HBoxContainer" parent="Controls/VBoxContainer" unique_id=90863624]
+layout_mode = 2
+script = ExtResource("9_kp23o")
+
+[node name="CheckBox" type="CheckBox" parent="Controls/VBoxContainer/QuadtreeVisibility" unique_id=792344747]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Controls/VBoxContainer/QuadtreeVisibility" unique_id=5883663]
+layout_mode = 2
+text = "Show Quadtree"
 fit_content = true
 autowrap_mode = 0
 

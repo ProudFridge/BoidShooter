@@ -11,7 +11,6 @@ var _player: Player
 var spawn_size: Vector2 = Vector2(600, 400)
 var boid_amount: int = 100
 var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 4)
-#var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, Vector2(1000, 1000)), 4)
 
 # Variables used for the boids algorithm
 var _separation_range: float = 50
