@@ -47,7 +47,7 @@ func _ready() -> void:
 	
 	#shape = _create_triangle_shape(Vector2(10, 10))
 	#shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
-	shape = _create_triangle_shape(Vector2(10, 20))
+	shape = _create_triangle_shape(Vector2(5, 8))
 	hull_shape = shape.duplicate()
 	hull_shape.append(shape[0])
 	

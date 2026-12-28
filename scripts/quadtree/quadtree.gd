@@ -1,11 +1,68 @@
 class_name Quadtree
-extends Node
+extends Node2D
+# Implemented using the pseudocode on wikipedia on TheCodingTrain's series on this topic
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var capacity: int = 4
+
+var boundary: Rectangle
+var nodes: Array[Node2D] = []
+
+var top_left: Quadtree
+var top_right: Quadtree
+var bottom_left: Quadtree
+var bottom_right: Quadtree
+
+## Alternative class used instead of Rect2 so that the center is in the middle of the rectangle instead of the top left
+class Rectangle:
+	var center: Vector2
+	var half_size: Vector2
+	
+	func _init(p_center: Vector2, p_half_size: Vector2) -> void:
+		self.center = p_center
+		self.half_size = p_half_size
+	
+	func has_point(point: Vector2) -> bool:
+		return (point.x < center.x + half_size.x &&
+				point.x >= center.x - half_size.x &&
+				point.y < center.y + half_size.y &&
+				point.y >= center.y - half_size.y)
+
+## [param p_boundary] represents a Rect2 whose position is the center and size is the half-dimensions of each quadtree
+func _init(p_boundary: Rectangle) -> void:
+	self.boundary = p_boundary
+	
+
+## Inserts a node into the appropriate quad of a quadtree, splitting it if necessary
+func insert(node: Node2D) -> bool:
+	# Ignore objects that do not belong in this quadtree
+	if (!boundary.has_point(node.global_position)):
+		return false
+	
+	# Add the node if there's space and the quadtree has no subdivisions
+	if (nodes.size() <= capacity && top_left == null):
+		nodes.append(node)
+		return true
+	else:
+		# Subdivide if the quadtree has reached capacity and not already divided
+		if (top_left == null):
+			subdivide()
+			
+		if top_left.insert(node): return true
+		if top_right.insert(node): return true
+		if bottom_left.insert(node): return true
+		if bottom_right.insert(node): return true
+	
+	return false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+## Creates four children that fully divide this quad into four quads of equal area
+func subdivide() -> void:
+	var top_left_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x - boundary.half_size.x / 2, boundary.center.y - boundary.half_size.y / 2), boundary.half_size / 2)
+	var top_right_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x + boundary.half_size.x / 2, boundary.center.y - boundary.half_size.y / 2), boundary.half_size / 2)
+	var bottom_left_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x - boundary.half_size.x / 2, boundary.center.y + boundary.half_size.y / 2), boundary.half_size / 2)
+	var bottom_right_boundary: Rectangle = Rectangle.new(Vector2(boundary.center.x + boundary.half_size.x / 2, boundary.center.y + boundary.half_size.y / 2), boundary.half_size / 2)
+	
+	top_left = Quadtree.new(top_left_boundary)
+	top_right = Quadtree.new(top_right_boundary)
+	bottom_left = Quadtree.new(bottom_left_boundary)
+	bottom_right = Quadtree.new(bottom_right_boundary)

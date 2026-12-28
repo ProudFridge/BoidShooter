@@ -82,7 +82,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_fonts/normal_font = ExtResource("6_5i0tg")
 bbcode_enabled = true
-text = "[fade start=4 length=18][color=red]Kill the Boids![/color]"
+text = "[color=red]Kill the boids![/color]"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -166,6 +166,7 @@ autowrap_mode = 0
 process_mode = 3
 
 [node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=2121759074]
+visible = false
 modulate = Color(1, 1, 1, 0.7529412)
 anchors_preset = 15
 anchor_right = 1.0
@@ -175,6 +176,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="PauseMenuContainer" type="PanelContainer" parent="PauseMenu" unique_id=1309046017]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
