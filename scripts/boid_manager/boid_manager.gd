@@ -10,8 +10,8 @@ var _boids: Array[Boid] = []
 var _player: Player
 var spawn_size: Vector2 = Vector2(600, 400)
 var boid_amount: int = 100
-#var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 4)
-var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, Vector2(1000, 1000)), 4)
+var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 4)
+#var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, Vector2(1000, 1000)), 4)
 
 # Variables used for the boids algorithm
 var _separation_range: float = 50
@@ -43,8 +43,8 @@ func _ready() -> void:
 		
 		add_child(boid)
 		
-	for i: int in 100:
-		quadtree.insert(_boids[i])
+	for boid: Boid in _boids:
+		quadtree.insert(boid)
 	print(quadtree.boundary.half_size)
 	print(quadtree.nodes.size())
 	add_child(quadtree)
@@ -80,6 +80,8 @@ func _process(delta: float) -> void:
 			added_velocity += player_attraction_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
+	
+	_rebuild_quadtree()
 
 
 func seperation_rule(boid: Boid, separation_range: float, separation_factor: float) -> Vector2:
@@ -179,3 +181,16 @@ func player_attraction_rule(boid: Boid) -> Vector2:
 
 func _increment_global_state() -> void:
 	global_state = (global_state + 1) % 2
+
+# Rebuilds the quadtree by reinserting all the boids again and calling queue_redraw()
+func _rebuild_quadtree() -> void:
+	quadtree.nodes = []
+	quadtree.top_left = null
+	quadtree.top_right = null
+	quadtree.bottom_left = null
+	quadtree.bottom_right = null
+	
+	for boid: Boid in _boids:
+		quadtree.insert(boid)
+	
+	quadtree.queue_redraw()
