@@ -3,7 +3,6 @@ extends Node2D
 # Implemented using the pseudocode on wikipedia on TheCodingTrain's series on this topic
 
 var capacity: int
-
 var boundary: Rectangle
 var nodes: Array[Node2D] = []
 
@@ -26,6 +25,7 @@ class Rectangle:
 				point.x >= center.x - half_size.x &&
 				point.y < center.y + half_size.y &&
 				point.y >= center.y - half_size.y)
+
 
 ## [param p_boundary] represents a Rect2 whose position is the center and size is the half-dimensions of each quadtree
 func _init(p_boundary: Rectangle, p_capacity: int) -> void:
@@ -67,14 +67,6 @@ func subdivide() -> void:
 	top_right = Quadtree.new(top_right_boundary, capacity)
 	bottom_left = Quadtree.new(bottom_left_boundary, capacity)
 	bottom_right = Quadtree.new(bottom_right_boundary, capacity)
-
-
-func get_total_points() -> int:
-	var total: int = 0
-	
-	
-	
-	return total
 
 
 func _draw() -> void:

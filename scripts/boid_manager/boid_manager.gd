@@ -49,6 +49,8 @@ func _ready() -> void:
 	add_child(quadtree)
 
 func _process(delta: float) -> void:
+	_rebuild_quadtree()
+	
 	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
 	# Or make it so that boids calm down after attacking the player
 	for i: int in _boids.size():
@@ -79,8 +81,6 @@ func _process(delta: float) -> void:
 			added_velocity += player_attraction_rule(_boids[i])
 		
 		_boids[i].target_velocity += added_velocity
-	
-	_rebuild_quadtree()
 
 
 func seperation_rule(boid: Boid, separation_range: float, separation_factor: float) -> Vector2:

@@ -12,3 +12,4 @@ func _ready() -> void:
 
 func _on_check_box_toggled(toggled_on: bool) -> void:
 	boid_manager.quadtree.visible = toggled_on
+	check_box.release_focus()
