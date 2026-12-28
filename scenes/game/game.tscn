@@ -166,7 +166,6 @@ autowrap_mode = 0
 process_mode = 3
 
 [node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=2121759074]
-visible = false
 modulate = Color(1, 1, 1, 0.7529412)
 anchors_preset = 15
 anchor_right = 1.0
@@ -176,16 +175,15 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="PauseMenuContainer" type="PanelContainer" parent="PauseMenu" unique_id=1309046017]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -66.0
-offset_top = -51.0
+offset_top = -65.0
 offset_right = 66.0
-offset_bottom = 51.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_lfrn8")
@@ -206,6 +204,11 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "restart?"
 script = ExtResource("3_0sr1o")
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/PauseMenuContainer/VBoxContainer" unique_id=1258712947]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
 
 [node name="MainMenuButton" type="Button" parent="PauseMenu/PauseMenuContainer/VBoxContainer" unique_id=349761990]
 layout_mode = 2

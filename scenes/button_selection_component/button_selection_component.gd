@@ -10,14 +10,13 @@ var time: float = 0.08
 var current_separation: float = initial_separation
 var padding: float = 10
 var separation_tween: Tween
+var shape_color: Color = Color.WHITE
 
 func _ready() -> void:
 	if get_parent() is Button:
 		button = get_parent() as Button
 	else:
 		push_warning("Parent of a ButtonSelectionComponent must be of type Button")
-	
-	button.offset_transform_enabled = true
 	
 	# Connect the signal
 	# TODO: fix so the selectors appear when the button is also hovered, focused
@@ -50,10 +49,10 @@ func _on_play_button_focus_entered() -> void:
 	
 func _on_play_button_focus_exited() -> void:
 	is_focused = false
-	button.offset_transform_scale = Vector2.ONE
+
 
 func _on_button_draw() -> void:
 	if is_focused:
 		var rect: Rect2 = button.get_rect()
-		button.draw_rect(Rect2(Vector2(0 - current_separation - padding, rect.size.y / 2 - 5), Vector2(-10, 10)), Color.WHITE)
-		button.draw_rect(Rect2(Vector2(rect.size.x + current_separation + padding, rect.size.y / 2 - 5), Vector2(10, 10)), Color.WHITE)
+		button.draw_rect(Rect2(Vector2(0 - current_separation - padding, rect.size.y / 2 - 5), Vector2(-10, 10)), shape_color)
+		button.draw_rect(Rect2(Vector2(rect.size.x + current_separation + padding, rect.size.y / 2 - 5), Vector2(10, 10)), shape_color)
