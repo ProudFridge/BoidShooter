@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://bwpu4ua1ncu3d" path="res://scenes/game/ui/pause_menu_container.gd" id="9_2a8rs"]
 [ext_resource type="Script" uid="uid://bxie1bqx1462r" path="res://scenes/game/ui/quadtree_visibility.gd" id="9_kp23o"]
 [ext_resource type="Script" uid="uid://djreigaxthg2a" path="res://scenes/game/ui/main_menu_button.gd" id="10_4j704"]
+[ext_resource type="Script" uid="uid://d0x2bfrakq5sk" path="res://scenes/game/ui/fps_label.gd" id="12_5jirj"]
+[ext_resource type="FontFile" uid="uid://byqo0we8ef6di" path="res://assets/fonts/Red_Hat_Mono/static/RedHatMono-Regular.ttf" id="12_vaxfo"]
 
 [node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
 script = ExtResource("1_7h61r")
@@ -92,8 +94,8 @@ vertical_alignment = 1
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1571694923]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Controls" unique_id=236588862]
-offset_right = 327.0
-offset_bottom = 74.0
+offset_right = 451.0
+offset_bottom = 102.0
 theme = ExtResource("7_bdhmt")
 
 [node name="Sliders" type="HBoxContainer" parent="Controls/VBoxContainer" unique_id=2036129031]
@@ -106,19 +108,19 @@ size_flags_horizontal = 4
 
 [node name="SeparationLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=1317214090]
 layout_mode = 2
-text = "Sep"
+text = "Separation"
 fit_content = true
 autowrap_mode = 0
 
 [node name="AlignmentLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=418551567]
 layout_mode = 2
-text = "Ali"
+text = "Alignment"
 fit_content = true
 autowrap_mode = 0
 
 [node name="CohesionLabel" type="RichTextLabel" parent="Controls/VBoxContainer/Sliders/LabelsContainer" unique_id=1521027229]
 layout_mode = 2
-text = "Coh"
+text = "Cohesion"
 fit_content = true
 autowrap_mode = 0
 
@@ -234,3 +236,17 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Main Menu"
 script = ExtResource("10_4j704")
+
+[node name="FPS" type="CanvasLayer" parent="." unique_id=554550549]
+
+[node name="FPSLabel" type="RichTextLabel" parent="FPS" unique_id=2055063333]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("12_vaxfo")
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("12_5jirj")

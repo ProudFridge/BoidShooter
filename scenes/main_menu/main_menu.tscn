@@ -78,6 +78,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../QuitButton")
 focus_neighbor_bottom = NodePath("../SettingsButton")
+focus_next = NodePath("../SettingsButton")
+focus_previous = NodePath("../QuitButton")
 text = "Play"
 script = ExtResource("2_0ebjn")
 
@@ -98,6 +100,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../SettingsButton")
 focus_neighbor_bottom = NodePath("../PlayButton")
+focus_next = NodePath("../PlayButton")
+focus_previous = NodePath("../SettingsButton")
 text = "Quit"
 script = ExtResource("3_ob46e")
 
@@ -121,7 +125,7 @@ theme_override_constants/margin_bottom = 2
 
 [node name="VersionLabel" type="RichTextLabel" parent="VersionMarginContainer" unique_id=207311199]
 layout_mode = 2
-text = "v0.0.1"
+text = "v0.0.2"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2

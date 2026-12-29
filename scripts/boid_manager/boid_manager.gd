@@ -9,8 +9,8 @@ var global_state: int = 0
 var _boids: Array[Boid] = []
 var _player: Player
 var spawn_size: Vector2 = Vector2(1000, 1000)
-var boid_amount: int = 300
-var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 10)
+var boid_amount: int = 100
+var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spawn_size / 2), 4)
 
 # Variables used for the boids algorithm
 var _separation_range: float = 50
@@ -45,21 +45,20 @@ func _ready() -> void:
 	_rebuild_quadtree()
 	add_child(quadtree)
 	
-
-var range_center: Vector2 = Vector2(200,400)
-var range_size: Vector2 = Vector2(50, 50)
-func _draw() -> void:
-	#draw_rect(Rect2(range_center - range_size, range_size * 2), Color.AQUAMARINE, false)
-	draw_circle(range_center, 50, Color.AQUA, false)
-	#var nodes: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(range_center, range_size))
-	var nodes: Array[Node2D] = quadtree.query_radius(range_center, 50)
-	for node: Node2D in nodes:
-		draw_circle(node.global_position, 5, Color.AQUA)
+#
+#var range_center: Vector2 = Vector2(200,400)
+#var range_size: Vector2 = Vector2(50, 50)
+#func _draw() -> void:
+#	#draw_rect(Rect2(range_center - range_size, range_size * 2), Color.AQUAMARINE, false)
+#	draw_circle(range_center, 50, Color.AQUA, false)
+#	#var nodes: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(range_center, range_size))
+#	var nodes: Array[Node2D] = quadtree.query_radius(range_center, 50)
+#	for node: Node2D in nodes:
+#		draw_circle(node.global_position, 5, Color.AQUA)
 	
 
 func _process(delta: float) -> void:
-	range_center = get_local_mouse_position()
-	queue_redraw()
+	#range_center = get_local_mouse_position()
 	_rebuild_quadtree()
 	
 	# Maybe make every boid store their own rules so that some boids can attack the player while others can standby
@@ -98,7 +97,8 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 	# Separaton variables
 	var velocity: Vector2 = Vector2.ZERO
 	
-	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, separation_range)
+	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, separation_range)
+	var boids: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(boid.global_position, Vector2(separation_range, separation_range)))
 	
 	for other_boid: Node2D in boids:
 		if boid != other_boid:
@@ -124,7 +124,8 @@ func alignment_rule(boid: Boid, alignment_range: float, alignment_factor: float)
 	var avg_vel: Vector2 = Vector2.ZERO
 	var neighboring_alignment_boids: int = 0
 	
-	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, alignment_range)
+	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, alignment_range)
+	var boids: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(boid.global_position, Vector2(alignment_range, alignment_range)))
 	
 	for other_boid: Node2D in boids:
 		if boid != other_boid:
@@ -151,14 +152,15 @@ func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) ->
 	var avg_pos: Vector2 = Vector2.ZERO
 	var neighboring_cohesion_boids: int = 0
 	
-	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, cohesion_range)
+	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, cohesion_range)
+	var boids: Array[Node2D] = quadtree.query(Quadtree.Rectangle.new(boid.global_position, Vector2(cohesion_range, cohesion_range)))
 	
 	for other_boid: Node2D in boids:
 		if boid != other_boid:
 			avg_pos += other_boid.global_position
 			neighboring_cohesion_boids += 1
 	
-	
+	#
 	#for j: int in _boids.size():
 	#	var other_boid: Boid = _boids[j]
 	#	if boid != other_boid:

@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 			damage_cooldown_timer.start()
 			# TODO: Maybe use this to make the boids pierce through the player
 			#set_collision_mask_value(1, false)
-			velocity = velocity.bounce(collision.get_normal())
+			velocity = velocity.bounce(collision.get_normal()).limit_length(100)
 			polygon_2d.color = cooldown_color
 			current_border_color = cooldown_border_color
 	

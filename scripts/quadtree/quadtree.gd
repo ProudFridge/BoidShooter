@@ -105,7 +105,7 @@ func query_radius(center: Vector2, radius: float) -> Array[Node2D]:
 			nodes_in_range.erase(node)
 			
 	return nodes_in_range
-
+	
 
 func _draw() -> void:
 	var rectangles: Array[Rectangle] = _get_rectangles()
