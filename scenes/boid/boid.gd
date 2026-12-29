@@ -4,6 +4,8 @@ extends CharacterBody2D
 const SPEED: float = 50.0
 var target_velocity: Vector2 = Vector2.ZERO
 var max_speed: float = 200
+# Must be reset to 0 every frame
+var acceleration: Vector2 = Vector2.ZERO
 
 var damage: float = 20
 var damage_cooldown: float = 5
@@ -73,7 +75,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Smoothly rotate the boid
 	# TODO: replace with a specific acceleration value
-	velocity = velocity.move_toward(target_velocity, 1)
+	#velocity = velocity.move_toward(target_velocity, 1)
+	velocity = velocity + acceleration * delta
+	acceleration *= 0
 	
 	collision_polygon_2d.rotation = velocity.angle() + PI / 2
 	polygon_2d.rotation = velocity.angle() + PI / 2
