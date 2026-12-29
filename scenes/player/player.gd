@@ -1,9 +1,12 @@
 class_name Player
 extends CharacterBody2D
 
-const SPEED: float = 100.0
-const JUMP_VELOCITY: float = -400.0
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
+
+var normal_speed: float = 100
+var sprint_speed: float = 250
+var current_speed: float = normal_speed
+
 @onready var health_bar: ProgressBar = $HealthBar
 
 @onready var mesh_instance_2d: MeshInstance2D = $MeshInstance2D
@@ -36,14 +39,19 @@ func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
+	if Input.is_action_pressed("sprint"):
+		current_speed = sprint_speed
+	else:
+		current_speed = normal_speed
+	
 	if direction:
 		#velocity = direction * SPEED
-		velocity = velocity.move_toward(direction * SPEED, 10)
+		velocity = velocity.move_toward(direction * current_speed, 10)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, 10)
 	
-	mesh_instance_2d.scale.x = remap(velocity.length(), 0, SPEED, 20, 22)
-	mesh_instance_2d.scale.y = remap(velocity.length(), 0, SPEED, 20, 18)
+	mesh_instance_2d.scale.x = remap(velocity.length(), 0, current_speed, 20, 22)
+	mesh_instance_2d.scale.y = remap(velocity.length(), 0, current_speed, 20, 18)
 	mesh_instance_2d.rotation = velocity.angle()
 	
 	move_and_slide()
