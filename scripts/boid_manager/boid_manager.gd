@@ -43,6 +43,7 @@ func _ready() -> void:
 		add_child(boid)
 		
 	_rebuild_quadtree()
+	print(quadtree.get_node_count())
 	add_child(quadtree)
 	
 #

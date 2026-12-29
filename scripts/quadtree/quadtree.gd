@@ -107,6 +107,23 @@ func query_radius(center: Vector2, radius: float) -> Array[Node2D]:
 	return nodes_in_range
 	
 
+## Returns the amount of nodes currently stored in the quadtree
+func get_node_count() -> int:
+	var count: int = 0
+	
+	count += nodes.size()
+	
+	if top_left == null:
+		return count
+	else:
+		count += top_left.get_node_count()
+		count += top_right.get_node_count()
+		count += bottom_left.get_node_count()
+		count += bottom_right.get_node_count()
+	
+	return count
+
+
 func _draw() -> void:
 	var rectangles: Array[Rectangle] = _get_rectangles()
 	for rectangle: Quadtree.Rectangle in rectangles:
