@@ -7,6 +7,8 @@ var normal_speed: float = 100
 var sprint_speed: float = 250
 var current_speed: float = normal_speed
 
+var weapon_manager: WeaponManager = WeaponManager.new(self)
+
 @onready var health_bar: ProgressBar = $HealthBar
 
 @onready var mesh_instance_2d: MeshInstance2D = $MeshInstance2D
@@ -34,6 +36,8 @@ func _ready() -> void:
 	health_bar.value = health
 	health_bar.hide()
 	
+	add_child(weapon_manager)
+	
 	
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -55,15 +59,3 @@ func _physics_process(_delta: float) -> void:
 	mesh_instance_2d.rotation = velocity.angle()
 	
 	move_and_slide()
-
-
-func _process(delta: float) -> void:
-	# Temporary code to spawn bullets
-	if Input.is_action_pressed("shoot"):
-		var bullet: Bullet = BULLET.instantiate()
-		
-		# Maybe move into a bullet manager for different bullet types
-		bullet.global_position = global_position
-		bullet.direction = (get_global_mouse_position() - global_position).normalized()
-		
-		add_child(bullet)

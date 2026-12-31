@@ -27,8 +27,7 @@ var health: float = 100:
 		else:
 			die()
 		
-# TODO: Writ a function taht translates each flockign algorthm factor to a specific color, so boids wit hsimilar factors end up with similar colors
-
+# TODO: Write a function that translates each flockign algorthm factor to a specific color, so boids wit hsimilar factors end up with similar colors
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),
