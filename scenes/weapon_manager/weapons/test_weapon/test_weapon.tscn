@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://1xl4numj7jso"]
 
 [ext_resource type="Script" uid="uid://dn0svd7ikfl2x" path="res://scenes/weapon_manager/weapons/test_weapon/test_weapon.gd" id="1_jxshw"]
+[ext_resource type="Texture2D" uid="uid://ch14o4roqgtan" path="res://assets/weapon_sprites/TestWeapon.jpg" id="2_vpm8s"]
 
 [node name="TestWeapon" type="Node2D" unique_id=2042978062]
 script = ExtResource("1_jxshw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1555715711]
+texture = ExtResource("2_vpm8s")
