@@ -15,7 +15,7 @@ var quadtree: Quadtree = Quadtree.new(Quadtree.Rectangle.new(spawn_size / 2, spa
 # Variables used for the boids algorithm
 var _separation_range: float = 50
 #var _separation_factor: float = 0.01
-var _separation_factor: float = 1
+var _separation_factor: float = 10
 
 var _alignment_range: float = 100
 #var _alignment_factor: float = 0.125
@@ -100,20 +100,11 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 	# Separaton variables
 	var acceleration: Vector2 = Vector2.ZERO
 	
-	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, separation_range)
-	#
-	#for other_boid: Node2D in boids:
-	#	if boid != other_boid:
-	#		acceleration += (boid.global_position - other_boid.global_position)
+	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, separation_range)
 	
-	for j: int in _boids.size():
-		var other_boid: Boid = _boids[j]
+	for other_boid: Node2D in boids:
 		if boid != other_boid:
-			var distance: float = (other_boid.global_position - boid.global_position).length()
-			
-			if distance < separation_range && distance > 0:
-				#velocity += (boid.global_position - other_boid.global_position) * (1 / distance)
-				acceleration += (boid.global_position - other_boid.global_position)
+			acceleration += (boid.global_position - other_boid.global_position) * (1 / (boid.global_position - other_boid.global_position).length())
 	
 	return acceleration * separation_factor
 
@@ -121,23 +112,13 @@ func seperation_rule(boid: Boid, separation_range: float, separation_factor: flo
 func alignment_rule(boid: Boid, alignment_range: float, alignment_factor: float) -> Vector2:
 	var avg_vel: Vector2 = Vector2.ZERO
 	var neighboring_alignment_boids: int = 0
-	#
-	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, alignment_range)
-	#
-	#for other_boid: Node2D in boids:
-	#	if boid != other_boid:
-	#		avg_vel += other_boid.velocity
-	#		neighboring_alignment_boids += 1
 	
+	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, alignment_range)
 	
-	for j: int in _boids.size():
-		var other_boid: Boid = _boids[j]
+	for other_boid: Node2D in boids:
 		if boid != other_boid:
-			var distance: float = (other_boid.global_position - boid.global_position).length()
-			
-			if distance < alignment_range:
-				avg_vel += other_boid.velocity
-				neighboring_alignment_boids += 1
+			avg_vel += other_boid.velocity
+			neighboring_alignment_boids += 1
 	
 	if neighboring_alignment_boids > 0:
 		avg_vel /= neighboring_alignment_boids
@@ -149,22 +130,12 @@ func cohesion_rule(boid: Boid, cohesion_range: float, cohesion_factor: float) ->
 	var avg_pos: Vector2 = Vector2.ZERO
 	var neighboring_cohesion_boids: int = 0
 	
-	#var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, cohesion_range)
-	#
-	#for other_boid: Node2D in boids:
-	#	if boid != other_boid:
-	#		avg_pos += other_boid.global_position
-	#		neighboring_cohesion_boids += 1
+	var boids: Array[Node2D] = quadtree.query_radius(boid.global_position, cohesion_range)
 	
-	
-	for j: int in _boids.size():
-		var other_boid: Boid = _boids[j]
+	for other_boid: Node2D in boids:
 		if boid != other_boid:
-			var distance: float = (other_boid.global_position - boid.global_position).length()
-			
-			if distance < cohesion_range:
-				avg_pos += other_boid.global_position
-				neighboring_cohesion_boids += 1
+			avg_pos += other_boid.global_position
+			neighboring_cohesion_boids += 1
 	
 	if neighboring_cohesion_boids > 0:
 		avg_pos /= neighboring_cohesion_boids

@@ -2,9 +2,13 @@
 
 [ext_resource type="Theme" uid="uid://cyodurw72j5fh" path="res://themes/main_menu_theme.tres" id="1_fsom3"]
 [ext_resource type="Script" uid="uid://cimlt44emf2xb" path="res://scenes/main_menu/play_button.gd" id="2_0ebjn"]
+[ext_resource type="Shader" uid="uid://7xarewre0fpc" path="res://scenes/main_menu/main_menu.gdshader" id="2_3ovsr"]
 [ext_resource type="Texture2D" uid="uid://bdr71bpfep4si" path="res://icon.svg" id="2_wem23"]
 [ext_resource type="Script" uid="uid://eucnokl4cbj0" path="res://scenes/main_menu/quit_button.gd" id="3_ob46e"]
 [ext_resource type="PackedScene" uid="uid://clr0c0kbeg6i8" path="res://scenes/button_selection_component/button_selection_component.tscn" id="4_uqeha"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojd0c"]
+shader = ExtResource("2_3ovsr")
 
 [node name="MainMenu" type="Control" unique_id=831627690]
 layout_mode = 3
@@ -16,6 +20,7 @@ grow_vertical = 2
 theme = ExtResource("1_fsom3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1166108512]
+material = SubResource("ShaderMaterial_ojd0c")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,3 +135,5 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1423951570]

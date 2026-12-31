@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED: float = 50.0
 var target_velocity: Vector2 = Vector2.ZERO
+var min_speed: float = 0
 var max_speed: float = 200
 # Must be reset to 0 every frame
 var acceleration: Vector2 = Vector2.ZERO
@@ -49,7 +50,7 @@ func _ready() -> void:
 	
 	#shape = _create_triangle_shape(Vector2(10, 10))
 	#shape = _create_triangle_shape(Vector2(randf_range(10, 20), randf_range(10, 30)))
-	shape = _create_triangle_shape(Vector2(5, 8))
+	shape = _create_triangle_shape(Vector2(10, 15))
 	hull_shape = shape.duplicate()
 	hull_shape.append(shape[0])
 	
@@ -78,13 +79,16 @@ func _physics_process(delta: float) -> void:
 	#velocity = velocity.move_toward(target_velocity, 1)
 	velocity = velocity + acceleration * delta
 	acceleration *= 0
+	if velocity.length() < min_speed:
+		velocity = velocity.normalized() * min_speed
+	
+	velocity = velocity.limit_length(max_speed)
+	
 	
 	collision_polygon_2d.rotation = velocity.angle() + PI / 2
 	polygon_2d.rotation = velocity.angle() + PI / 2
 	border.rotation = velocity.angle() + PI / 2
 	border.queue_redraw()
-	
-	velocity = velocity.limit_length(max_speed)
 	
 	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
 	
