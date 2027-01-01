@@ -1,7 +1,6 @@
 class_name TestWeapon
 extends Weapon
 
-
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 var spread_angle: float = deg_to_rad(0)
 var sprite_2d: Sprite2D = Sprite2D.new()
@@ -14,6 +13,7 @@ func _init(p_weapon_manager: WeaponManager) -> void:
 	
 	weapon_name = "TestWeapon"
 	
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2(-5, -5), Vector2(10, 10)), Color.WHITE, true)
 

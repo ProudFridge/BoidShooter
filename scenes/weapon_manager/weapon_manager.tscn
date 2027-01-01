@@ -2,5 +2,20 @@
 
 [ext_resource type="Script" uid="uid://c8irj8lhoimw5" path="res://scenes/weapon_manager/weapon_manager.gd" id="1_5jef1"]
 
+[sub_resource type="Gradient" id="Gradient_qhgyq"]
+
+[sub_resource type="Curve" id="Curve_7c8un"]
+_data = [Vector2(0, 0), 0.0, 1.0841185, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_83itf"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
 [node name="WeaponManager" type="Node2D" unique_id=24547435]
 script = ExtResource("1_5jef1")
+line_fill_gradient = SubResource("Gradient_qhgyq")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1242149278]
+points = PackedVector2Array(-41, 49, -16, 31, -7, 25, 0, 26, 6, 31, 11, 40, 13, 54, 7, 72, -16, 92, -44, 99, -83, 85, -102, 59)
+width_curve = SubResource("Curve_7c8un")
+gradient = SubResource("Gradient_83itf")

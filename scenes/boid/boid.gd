@@ -28,6 +28,9 @@ var health: float = 100:
 			die()
 		
 # TODO: Write a function that translates each flockign algorthm factor to a specific color, so boids wit hsimilar factors end up with similar colors
+# TODO: Add a paramter for the amount of danger each boid is in. When the danger is high, boids sshould separate and their minimum speed should icnrease or a while
+# Could be the amount of damage taken per second
+# TODO: Also add an anger variable that forces the boid to head towards the player
 
 var shape: PackedVector2Array = [
 	Vector2(-5,0),
@@ -43,7 +46,6 @@ var hull_shape: PackedVector2Array
 @onready var border: Node2D = $Border
 
 func _ready() -> void:
-	
 	border.draw.connect(_on_border_draw)
 	#target_velocity = Vector2.from_angle(randf_rangce(-PI, PI)) * 100
 	

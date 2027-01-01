@@ -3,7 +3,8 @@ extends Node2D
 
 var weapons: Array[Weapon] = []
 var weapons_rotations: Array[float] = []
-var weapons_lines: Array[Line2D] = [] 
+var weapons_lines: Array[Line2D] = []
+
 # Physical distance each weapon rotates per second
 var rotation_speed: float = 10
 
@@ -15,6 +16,7 @@ var player: Player
 var ring_separation: float = 20
 
 func _init(p_player: Player) -> void:
+	p_player.add_child(self)
 	self.player = p_player
 
 # Called when the node enters the scene tree for the first time.
@@ -24,14 +26,6 @@ func _ready() -> void:
 	
 	for i: int in 3:
 		add_weapon(TestWeapon.new(self))
-	
-	#for weapon: Weapon in weapons:
-	#	weapons_rotations.append(0)
-	#	weapons_lines.append(Line2D.new())
-	#
-	#for line: Line2D in weapons_lines:
-	#	line.width = 2
-	#	add_child(line)
 	
 	timer.wait_time = 0.25
 	timer.one_shot = false
@@ -52,7 +46,7 @@ func _process(delta: float) -> void:
 	
 	# Handle the lines
 	for i: int in weapons_lines.size():
-		if weapons_lines[i].get_point_count() > 50:
+		if weapons_lines[i].get_point_count() > 200:
 			weapons_lines[i].remove_point(0)
 		weapons_lines[i].add_point(weapons[i].position)
 		
@@ -64,6 +58,8 @@ func _process(delta: float) -> void:
 		weapons_rotations[i] = new_angle
 		weapons[i].position = Vector2.from_angle(weapons_rotations[i]) * radius
 
+
+## Adds a weapon to the weapons array and sets up the corresponding Line2D node and rotation
 func add_weapon(weapon: Weapon) -> void:
 	# TODO: Move the rotation logic and trail logic to nodes that can be easily deleted
 	weapons.append(weapon)
@@ -75,6 +71,17 @@ func add_weapon(weapon: Weapon) -> void:
 	
 	# Line array
 	var line: Line2D = Line2D.new()
+	add_child(line)
+	
+	var gradient: Gradient = Gradient.new()
+	gradient.add_point(0, Color(1,1,1,0))
+	gradient.add_point(1, Color.WHITE)
+	
+	var width_curve: Curve = Curve.new()
+	width_curve.add_point(Vector2(0,0),0,1)
+	width_curve.add_point(Vector2(1,1),1,0)
+	
+	line.width_curve = width_curve
+	line.gradient = gradient
 	line.width = 2
 	weapons_lines.append(line)
-	add_child(line)

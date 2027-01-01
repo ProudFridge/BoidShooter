@@ -36,7 +36,7 @@ func _ready() -> void:
 	health_bar.value = health
 	health_bar.hide()
 	
-	add_child(weapon_manager)
+	#add_child(weapon_manager)
 	
 	
 func _physics_process(_delta: float) -> void:
