@@ -2,7 +2,7 @@ extends Weapon
 class_name TestWeapon
 
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
-var spread_angle: float = deg_to_rad(20)
+var spread_angle: float = deg_to_rad(0)
 var sprite_2d: Sprite2D = Sprite2D.new()
 
 func _init(p_weapon_manager: WeaponManager) -> void:

@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
 void vertex() {
+	vec2 something = vec2(10,10);
 	// Called for every vertex the material is visible on.
 }
 

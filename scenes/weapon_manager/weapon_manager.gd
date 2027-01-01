@@ -3,12 +3,15 @@ extends Node2D
 
 var weapons: Array[Weapon] = []
 var weapons_rotations: Array[float] = []
+# Physical distance each weapon rotates per second
+var rotation_speed: float = 10
+
 var timer: Timer = Timer.new()
 var player: Player
 
 # Used to find the radius of the ring each weapon is placed on
 # TODO: Maybe make this variable smaller, let the player have a maximum radius and allow them to reduce the separation for more weapons
-var ring_separation: float = 50
+var ring_separation: float = 20
 
 func _init(p_player: Player) -> void:
 	self.player = p_player
@@ -18,6 +21,7 @@ func _ready() -> void:
 	if player == null:
 		push_warning("Player reference cannot be empty in a WeaponManager")
 	
+	weapons.append(TestWeapon.new(self))
 	weapons.append(TestWeapon.new(self))
 	weapons.append(TestWeapon.new(self))
 	
@@ -42,5 +46,8 @@ func _process(delta: float) -> void:
 			weapon.use_weapon()
 		
 	for i: int in weapons.size():
-		weapons_rotations[i] += 1 * delta
-		weapons[i].position = Vector2.from_angle(weapons_rotations[i]) * ring_separation * (i + 1)
+		var radius: float = ring_separation * (i + 1)
+		var new_arc_position: float = weapons_rotations[i] * radius + rotation_speed * delta
+		var new_angle: float = new_arc_position / radius
+		weapons_rotations[i] = new_angle
+		weapons[i].position = Vector2.from_angle(weapons_rotations[i]) * radius
