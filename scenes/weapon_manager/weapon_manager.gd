@@ -27,7 +27,7 @@ func _ready() -> void:
 	for i: int in 3:
 		add_weapon(TestWeapon.new(self))
 	
-	timer.wait_time = 0.25
+	timer.wait_time = 0.8
 	timer.one_shot = false
 	timer.autostart = true
 	timer.timeout.connect(
@@ -53,9 +53,14 @@ func _process(delta: float) -> void:
 		
 	for i: int in weapons.size():
 		var radius: float = ring_separation * (i + 1)
-		var new_arc_position: float = weapons_rotations[i] * radius + rotation_speed * delta
-		var new_angle: float = new_arc_position / radius
-		weapons_rotations[i] = new_angle
+		if Input.is_action_pressed("focus"):
+			var target_angle: float = (get_global_mouse_position() - player.global_position).angle()
+			#weapons_rotations[i] = move_toward(weapons_rotations[i], target_angle, 10 * delta)
+			weapons_rotations[i] = lerp_angle(weapons_rotations[i], target_angle, 10 * delta)
+		else:
+			var new_arc_position: float = weapons_rotations[i] * radius + rotation_speed * delta
+			var new_angle: float = new_arc_position / radius
+			weapons_rotations[i] = new_angle
 		weapons[i].position = Vector2.from_angle(weapons_rotations[i]) * radius
 
 
