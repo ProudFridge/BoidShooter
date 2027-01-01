@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dvd0maqitt4os"]
+
+[ext_resource type="Script" uid="uid://c0nnvvp0a8w60" path="res://scenes/inventory/weapon_texture/weapon_texture.gd" id="1_3cymm"]
+[ext_resource type="Texture2D" uid="uid://ch14o4roqgtan" path="res://assets/weapon_sprites/TestWeapon.jpg" id="1_yt4oj"]
+
+[node name="WeaponTexture" type="TextureRect" unique_id=188352901]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_yt4oj")
+script = ExtResource("1_3cymm")

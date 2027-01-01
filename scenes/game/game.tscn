@@ -22,6 +22,19 @@
 player = NodePath("../Player")
 game_lost_container = NodePath("../GameLost/GameLostContainer")
 
+[node name="Inventory" type="CanvasLayer" parent="." unique_id=2106209974]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Inventory" unique_id=1697874371]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_constants/separation = 40
+
 [node name="Background" type="CanvasLayer" parent="." unique_id=740177743]
 layer = -1
 

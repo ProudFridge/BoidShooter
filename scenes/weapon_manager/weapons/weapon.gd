@@ -2,6 +2,7 @@
 class_name Weapon
 extends Node2D
 
+var weapon_name: String = "Unnamed"
 var weapon_manager: WeaponManager
 
 func _init(p_weapon_manager: WeaponManager) -> void:

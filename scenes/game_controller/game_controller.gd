@@ -33,3 +33,26 @@ func _draw() -> void:
 func _on_player_died() -> void:
 	# TODO: make the game zoom out into the main menu instead of showing a game over screen
 	game_lost_container.reveal()
+	
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_inventory"):
+		if !is_inventory_generated:
+			_generate_inventory()
+		
+		v_box_container.visible = !v_box_container.visible
+	
+var is_inventory_generated: bool = false
+@onready var v_box_container: VBoxContainer = $"../Inventory/VBoxContainer"
+# TODO: Replace into a component that can be added by the GameController
+func _generate_inventory() -> void:
+	for node: Node in v_box_container.get_children():
+		node.queue_free()
+	
+	for weapon: Weapon in player.weapon_manager.weapons:
+		var sprite: TextureRect = TextureRect.new()
+		sprite.texture = load("res://assets/weapon_sprites/TestWeapon.jpg")
+		sprite.tooltip_text = weapon.weapon_name
+		print(weapon.weapon_name)
+		v_box_container.add_child(sprite)
