@@ -3,6 +3,7 @@ extends Node2D
 
 var weapons: Array[Weapon] = []
 var weapons_rotations: Array[float] = []
+var weapons_lines: Array[Line2D] = [] 
 # Physical distance each weapon rotates per second
 var rotation_speed: float = 10
 
@@ -21,12 +22,16 @@ func _ready() -> void:
 	if player == null:
 		push_warning("Player reference cannot be empty in a WeaponManager")
 	
-	weapons.append(TestWeapon.new(self))
-	weapons.append(TestWeapon.new(self))
-	weapons.append(TestWeapon.new(self))
+	for i: int in 3:
+		add_weapon(TestWeapon.new(self))
 	
-	for weapon: Weapon in weapons:
-		weapons_rotations.append(0)
+	#for weapon: Weapon in weapons:
+	#	weapons_rotations.append(0)
+	#	weapons_lines.append(Line2D.new())
+	#
+	#for line: Line2D in weapons_lines:
+	#	line.width = 2
+	#	add_child(line)
 	
 	timer.wait_time = 0.25
 	timer.one_shot = false
@@ -44,6 +49,13 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("shoot"):
 		for weapon: Weapon in weapons:
 			weapon.use_weapon()
+	
+	# Handle the lines
+	for i: int in weapons_lines.size():
+		if weapons_lines[i].get_point_count() > 50:
+			weapons_lines[i].remove_point(0)
+		weapons_lines[i].add_point(weapons[i].position)
+		
 		
 	for i: int in weapons.size():
 		var radius: float = ring_separation * (i + 1)
@@ -51,3 +63,18 @@ func _process(delta: float) -> void:
 		var new_angle: float = new_arc_position / radius
 		weapons_rotations[i] = new_angle
 		weapons[i].position = Vector2.from_angle(weapons_rotations[i]) * radius
+
+func add_weapon(weapon: Weapon) -> void:
+	# TODO: Move the rotation logic and trail logic to nodes that can be easily deleted
+	weapons.append(weapon)
+	# Fix the trails of the weapons "snapping" to their updated positions after the first frame
+	weapon.position = Vector2.RIGHT * ring_separation * weapons.size()
+	
+	# Rotation array
+	weapons_rotations.append(0)
+	
+	# Line array
+	var line: Line2D = Line2D.new()
+	line.width = 2
+	weapons_lines.append(line)
+	add_child(line)
