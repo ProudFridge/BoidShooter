@@ -1,7 +1,8 @@
 extends HBoxContainer
 
 @onready var game: Node2D = $"../../.."
-@onready var boid_manager: BoidManager = game.boid_manager
+@onready var game_controller: GameController = $"../../../GameController"
+@onready var boid_manager: BoidManager = game_controller.boid_manager
 @onready var check_box: CheckBox = $CheckBox
 
 

@@ -13,7 +13,8 @@ extends HBoxContainer
 # Maybe change to use a game_manager node or something
 # TODO: find a better solution
 @onready var game: Node2D = $"../../.."
-@onready var boid_manager: BoidManager = game.boid_manager
+@onready var game_controller: GameController = $"../../../GameController"
+@onready var boid_manager: BoidManager = game_controller.boid_manager
 
 @onready var original_separation: float = boid_manager._separation_factor
 @onready var original_alignment: float = boid_manager._alignment_factor

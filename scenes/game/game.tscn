@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bcqnokixb8lko"]
 
-[ext_resource type="Script" uid="uid://7lg5gtd7mr77" path="res://scenes/game/game.gd" id="1_7h61r"]
+[ext_resource type="PackedScene" uid="uid://b6f5m6m8h5ipk" path="res://scenes/game_controller/game_controller.tscn" id="1_vaxfo"]
 [ext_resource type="PackedScene" uid="uid://dk1ylspcgijdv" path="res://scenes/player/player.tscn" id="2_0sr1o"]
 [ext_resource type="Script" uid="uid://dabscfxw2nqiq" path="res://scenes/game/ui/restart_button.gd" id="3_0sr1o"]
 [ext_resource type="Script" uid="uid://8wp47u26gofe" path="res://scenes/game/ui/game_lost_container.gd" id="3_kelw5"]
@@ -14,11 +14,13 @@
 [ext_resource type="Script" uid="uid://d0x2bfrakq5sk" path="res://scenes/game/ui/fps_label.gd" id="12_5jirj"]
 [ext_resource type="FontFile" uid="uid://byqo0we8ef6di" path="res://assets/fonts/Red_Hat_Mono/static/RedHatMono-Regular.ttf" id="12_vaxfo"]
 
-[node name="Game" type="Node2D" unique_id=927400665 node_paths=PackedStringArray("player")]
-script = ExtResource("1_7h61r")
-player = NodePath("Player")
+[node name="Game" type="Node2D" unique_id=927400665]
 
 [node name="Player" parent="." unique_id=2033233281 instance=ExtResource("2_0sr1o")]
+
+[node name="GameController" parent="." unique_id=357319599 node_paths=PackedStringArray("player", "game_lost_container") instance=ExtResource("1_vaxfo")]
+player = NodePath("../Player")
+game_lost_container = NodePath("../GameLost/GameLostContainer")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=740177743]
 layer = -1

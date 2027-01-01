@@ -1,4 +1,5 @@
 extends Node2D
+class_name GameController
 
 @export var player: Player
 var boid_manager: BoidManager = BoidManager.new(player)
@@ -7,7 +8,7 @@ var boid_manager: BoidManager = BoidManager.new(player)
 # TODO: Make the kill the boids text appear in the centr than tween in to the top
 # TODO: Then make add a counter below it for the next upgrade
 # Maybe shards collected from boids can grant extra ugrades to players before the next boid upgrade
-@onready var panel_container: PanelContainer = $GameLost/GameLostContainer
+@export var game_lost_container: PanelContainer
 
 # TEMPORARY
 # TODO: Replace with a system that gradually spawns boids
@@ -31,5 +32,4 @@ func _draw() -> void:
 
 func _on_player_died() -> void:
 	# TODO: make the game zoom out into the main menu instead of showing a game over screen
-	panel_container.reveal()
-	
+	game_lost_container.reveal()
