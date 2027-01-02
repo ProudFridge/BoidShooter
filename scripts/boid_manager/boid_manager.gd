@@ -25,6 +25,8 @@ var _cohesion_range: float = 100
 #var _cohesion_factor: float = 0.01
 var _cohesion_factor: float = 1
 
+signal boid_removed
+
 func _init(p_player: Player) -> void:
 	self._player = p_player
 
@@ -40,6 +42,7 @@ func _ready() -> void:
 		boid.tree_exited.connect(
 			func() -> void:
 				_boids.erase(boid)
+				boid_removed.emit()
 				)
 		
 		add_child(boid)

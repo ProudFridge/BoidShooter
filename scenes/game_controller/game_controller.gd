@@ -14,6 +14,10 @@ var boid_manager: BoidManager = BoidManager.new(player)
 # TODO: Replace with a system that gradually spawns boids
 #var window_size: Vector2 = Vector2(1920, 1080)
 
+var shard_amount: int = 0
+
+signal shard_amount_increased(new_value: int)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	boid_manager._player = player
@@ -26,14 +30,24 @@ func _ready() -> void:
 	
 	player.died.connect(_on_player_died)
 	add_child(boid_manager)
+	
+	boid_manager.boid_removed.connect(_on_boid_removed)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, Vector2(boid_manager.spawn_size)), Color.WHITE, false)
 
+
+## Shows the game lost panel on the player's death
 func _on_player_died() -> void:
 	# TODO: make the game zoom out into the main menu instead of showing a game over screen
 	game_lost_container.reveal()
 	
+
+## Increases the shard amount of the player by 1 every time a boid is killed
+# TODO: Make the shard amount increase when the player physically picks up shards
+func _on_boid_removed() -> void:
+	shard_amount += 1
+	shard_amount_increased.emit(shard_amount)
 
 
 func _input(event: InputEvent) -> void:
@@ -42,6 +56,7 @@ func _input(event: InputEvent) -> void:
 			_generate_inventory()
 		
 		v_box_container.visible = !v_box_container.visible
+
 	
 var is_inventory_generated: bool = false
 @onready var v_box_container: VBoxContainer = $"../Inventory/VBoxContainer"

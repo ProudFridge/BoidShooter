@@ -7,6 +7,8 @@
 [ext_resource type="Theme" uid="uid://by6qa5uoe8j3w" path="res://themes/game_lost_theme.tres" id="3_lfrn8"]
 [ext_resource type="FontFile" uid="uid://bvfgdtiovikck" path="res://assets/fonts/Major_Mono_Display/MajorMonoDisplay-Regular.ttf" id="6_5i0tg"]
 [ext_resource type="Theme" uid="uid://c8fyyvnwmfo7n" path="res://themes/sliders_theme.tres" id="7_bdhmt"]
+[ext_resource type="Script" uid="uid://tkfvj88bkfn3" path="res://scenes/game/ui/shard_count_container.gd" id="7_otnwt"]
+[ext_resource type="Texture2D" uid="uid://ch14o4roqgtan" path="res://assets/weapon_sprites/TestWeapon.jpg" id="8_3xj4h"]
 [ext_resource type="Script" uid="uid://dlp8nrebscc3u" path="res://scenes/game/ui/sliders.gd" id="8_87uf6"]
 [ext_resource type="Script" uid="uid://bwpu4ua1ncu3d" path="res://scenes/game/ui/pause_menu_container.gd" id="9_2a8rs"]
 [ext_resource type="Script" uid="uid://bxie1bqx1462r" path="res://scenes/game/ui/quadtree_visibility.gd" id="9_kp23o"]
@@ -106,6 +108,27 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ShardCountContainer" type="HBoxContainer" parent="Header" unique_id=1202787318 node_paths=PackedStringArray("game_controller", "rich_text_label")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+script = ExtResource("7_otnwt")
+game_controller = NodePath("../../GameController")
+rich_text_label = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Header/ShardCountContainer" unique_id=898738394]
+layout_mode = 2
+text = "21"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Header/ShardCountContainer" unique_id=2072750063]
+layout_mode = 2
+texture = ExtResource("8_3xj4h")
 
 [node name="Controls" type="CanvasLayer" parent="." unique_id=1571694923]
 
@@ -256,12 +279,12 @@ script = ExtResource("10_4j704")
 [node name="FPS" type="CanvasLayer" parent="." unique_id=554550549]
 
 [node name="FPSLabel" type="RichTextLabel" parent="FPS" unique_id=2055063333]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
 theme_override_fonts/normal_font = ExtResource("12_vaxfo")
 fit_content = true
 autowrap_mode = 0

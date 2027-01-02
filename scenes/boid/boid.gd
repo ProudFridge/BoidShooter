@@ -1,6 +1,8 @@
 class_name Boid
 extends CharacterBody2D
 
+const SHARD: PackedScene = preload("uid://wj0hbqujsxld")
+
 const SPEED: float = 50.0
 var target_velocity: Vector2 = Vector2.ZERO
 var min_speed: float = 0
@@ -120,4 +122,10 @@ static func _create_triangle_shape(size: Vector2) -> PackedVector2Array:
 
 
 func die() -> void:
+	# TEMPORARY
+	# TODO: Make a dedicated node that's used to spawn shards on each boid's death
+	var shard: Shard = SHARD.instantiate()
+	shard.global_position = global_position
+	get_parent().add_child(shard)
+	
 	queue_free()
