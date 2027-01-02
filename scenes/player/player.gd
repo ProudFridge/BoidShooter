@@ -15,6 +15,7 @@ var sprint_speed: float = 250
 var current_speed: float = normal_speed
 
 var weapon_manager: WeaponManager = WeaponManager.new(self)
+@export var pickup_component: PickupComponent
 
 @onready var health_bar: ProgressBar = $HealthBar
 

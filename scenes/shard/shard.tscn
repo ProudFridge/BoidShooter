@@ -14,11 +14,11 @@ script = ExtResource("1_f7d4m")
 rotation = 0.7853982
 mesh = SubResource("QuadMesh_f7d4m")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=608421655]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=194195029]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1503818305]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1503818305]
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_f7d4m")

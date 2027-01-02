@@ -125,7 +125,9 @@ func die() -> void:
 	# TEMPORARY
 	# TODO: Make a dedicated node that's used to spawn shards on each boid's death
 	var shard: Shard = SHARD.instantiate()
+	shard.rotate(randf_range(-PI, PI))
 	shard.global_position = global_position
+	
 	get_parent().add_child(shard)
 	
 	queue_free()

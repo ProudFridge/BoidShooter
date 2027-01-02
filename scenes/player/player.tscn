@@ -3,13 +3,15 @@
 [ext_resource type="Script" uid="uid://c837x24yodhhl" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="Script" uid="uid://b2pvfpmia6m0v" path="res://scenes/player/camera_2d.gd" id="2_dovo2"]
 [ext_resource type="Theme" uid="uid://csd248oypco80" path="res://themes/player_health_bar.tres" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://cnnpv2m8ulmfc" path="res://scenes/player/pickup_component/pickup_component.tscn" id="4_lvxji"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8cj0n"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_uwrxv"]
 
-[node name="Player" type="CharacterBody2D" unique_id=2033233281]
+[node name="Player" type="CharacterBody2D" unique_id=2033233281 node_paths=PackedStringArray("pickup_component")]
 script = ExtResource("1_8afob")
+pickup_component = NodePath("PickupComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=643581766]
 shape = SubResource("CircleShape2D_8cj0n")
@@ -37,3 +39,5 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_gmlin")
 show_percentage = false
+
+[node name="PickupComponent" parent="." unique_id=988093167 instance=ExtResource("4_lvxji")]

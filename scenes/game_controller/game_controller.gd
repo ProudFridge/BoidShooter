@@ -27,11 +27,11 @@ func _ready() -> void:
 	player.camera_2d.limit_right = round(boid_manager.spawn_size.x)
 	player.camera_2d.limit_bottom = round(boid_manager.spawn_size.y)
 	
-	
 	player.died.connect(_on_player_died)
 	add_child(boid_manager)
 	
-	boid_manager.boid_removed.connect(_on_boid_removed)
+	player.pickup_component.shard_collected.connect(_on_pickup_component_shard_collected)
+	#boid_manager.boid_removed.connect(_on_boid_removed)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, Vector2(boid_manager.spawn_size)), Color.WHITE, false)
@@ -42,13 +42,10 @@ func _on_player_died() -> void:
 	# TODO: make the game zoom out into the main menu instead of showing a game over screen
 	game_lost_container.reveal()
 	
-
-## Increases the shard amount of the player by 1 every time a boid is killed
-# TODO: Make the shard amount increase when the player physically picks up shards
-func _on_boid_removed() -> void:
+## Increases the current game's shard amount
+func _on_pickup_component_shard_collected() -> void:
 	shard_amount += 1
 	shard_amount_increased.emit(shard_amount)
-
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
