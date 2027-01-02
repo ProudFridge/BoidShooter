@@ -1,6 +1,13 @@
 class_name Player
 extends CharacterBody2D
 
+# Two upgrade types:
+# Ones taht randomly upgrade a weapon
+# Ones that let the player chppse which weapon they want t o upgrade
+# Other types:
+# Upgradse to the maximum weapon capcity
+# Upgrades to the weapons maximum capacity
+
 const BULLET: Resource = preload("uid://ca885kkvpa4nm")
 
 var normal_speed: float = 100

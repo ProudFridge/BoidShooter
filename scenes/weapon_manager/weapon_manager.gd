@@ -53,6 +53,8 @@ func _process(delta: float) -> void:
 		
 	for i: int in weapons.size():
 		var radius: float = ring_separation * (i + 1)
+		
+		# TODO: Maybe add a focus bar
 		if Input.is_action_pressed("focus"):
 			var target_angle: float = (get_global_mouse_position() - player.global_position).angle()
 			#weapons_rotations[i] = move_toward(weapons_rotations[i], target_angle, 10 * delta)

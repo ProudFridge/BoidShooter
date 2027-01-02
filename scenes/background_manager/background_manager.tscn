@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cu8w5v6lf0mhf"]
+
+[ext_resource type="Script" uid="uid://djjlarinl0cwe" path="res://scenes/background_manager/background_manager.gd" id="1_3mphk"]
+
+[node name="BackgroundManager" type="Node2D" unique_id=871779264]
+script = ExtResource("1_3mphk")
